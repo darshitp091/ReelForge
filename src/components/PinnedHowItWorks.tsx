@@ -79,7 +79,7 @@ export function PinnedHowItWorks() {
     <section
       ref={sectionRef}
       aria-labelledby="how-it-works-heading"
-      className="relative border-b border-white/[0.09] bg-[#050505] py-20 lg:py-28"
+      className="relative border-b border-white/[0.08] bg-[#09090B] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -93,7 +93,7 @@ export function PinnedHowItWorks() {
           </div>
           <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#A1A1AA]">
             <span>Step</span>
-            <span className="text-[#D4FF38] font-semibold">0{activeStep + 1}</span>
+            <span className="text-[#818CF8] font-semibold">0{activeStep + 1}</span>
             <span>/</span>
             <span>03</span>
           </div>
@@ -112,12 +112,12 @@ export function PinnedHowItWorks() {
                   className={cn(
                     'w-full text-left rounded-xl border p-6 transition-all duration-200 cursor-pointer',
                     isActive
-                      ? 'border-[#D4FF38]/60 bg-[#121216]'
-                      : 'border-white/[0.09] bg-[#0B0B0D] opacity-65 hover:opacity-95'
+                      ? 'border-[#6366F1]/60 bg-[#17171E]'
+                      : 'border-white/[0.08] bg-[#101015] opacity-65 hover:opacity-95'
                   )}
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#D4FF38]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#818CF8]">
                       {item.step}.
                     </span>
                     <div className="space-y-2">
@@ -136,8 +136,8 @@ export function PinnedHowItWorks() {
 
           {/* Scrubbed Live Diagram */}
           <div className="lg:col-span-6">
-            <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/[0.09] bg-[#121216] px-5 py-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#101015] overflow-hidden">
+              <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#17171E] px-5 py-3">
                 <span className="font-mono text-xs text-[#FAFAFA]">
                   {STEPS[activeStep].previewTitle}
                 </span>
@@ -155,10 +155,10 @@ export function PinnedHowItWorks() {
                       className={cn(
                         'rounded-lg border px-3 py-2.5 text-center font-mono text-xs transition-colors',
                         idx === activeStep
-                          ? 'border-[#D4FF38] bg-[#D4FF38]/12 text-[#FAFAFA]'
+                          ? 'border-[#6366F1] bg-[#6366F1]/15 text-[#FAFAFA]'
                           : idx < activeStep
-                            ? 'border-[#22C55E]/40 bg-[#22C55E]/10 text-[#22C55E]'
-                            : 'border-white/[0.09] bg-[#050505] text-[#52525B]'
+                            ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#10B981]'
+                            : 'border-white/[0.08] bg-[#09090B] text-[#52525B]'
                       )}
                     >
                       {label}
@@ -166,13 +166,13 @@ export function PinnedHowItWorks() {
                   ))}
                 </div>
 
-                <pre className="overflow-x-auto rounded-lg border border-white/[0.09] bg-[#050505] p-5 font-mono text-xs leading-relaxed text-[#FAFAFA]">
+                <pre className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#09090B] p-5 font-mono text-xs leading-relaxed text-[#FAFAFA]">
                   <code>{STEPS[activeStep].previewBody}</code>
                 </pre>
 
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
-                    className="h-full bg-[#D4FF38] transition-all duration-300"
+                    className="h-full bg-[#6366F1] transition-all duration-300"
                     style={{ width: `${((activeStep + 1) / 3) * 100}%` }}
                   />
                 </div>

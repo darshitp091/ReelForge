@@ -25,7 +25,7 @@ export function SettingsTabs() {
 
   return (
     <Tabs.Root defaultValue="profile" className="space-y-6">
-      <Tabs.List className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1">
+      <Tabs.List className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1">
         {[
           { id: 'profile', label: 'Profile' },
           { id: 'account', label: 'Account' },
@@ -38,7 +38,7 @@ export function SettingsTabs() {
             value={tab.id}
             className={cn(
               'rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap',
-              'text-[#A1A1AA] data-[state=active]:bg-[#FAFAFA] data-[state=active]:text-[#050505]'
+              'text-[#A1A1AA] data-[state=active]:bg-[#6366F1] data-[state=active]:text-[#FAFAFA]'
             )}
           >
             {tab.label}
@@ -49,13 +49,13 @@ export function SettingsTabs() {
       {savedNotice && (
         <div
           role="status"
-          className="rounded-lg border border-[#22C55E]/40 bg-[#22C55E]/10 px-4 py-2.5 text-xs text-[#22C55E]"
+          className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-2.5 text-xs text-[#10B981]"
         >
           {savedNotice}
         </div>
       )}
 
-      <Tabs.Content value="profile" className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 max-w-2xl space-y-5">
+      <Tabs.Content value="profile" className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 max-w-2xl space-y-5">
         <h2 className="font-display text-lg font-bold text-[#FAFAFA]">Creator Profile</h2>
         <div className="space-y-4">
           <div className="space-y-1.5">
@@ -67,7 +67,7 @@ export function SettingsTabs() {
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3.5 py-2 text-sm text-[#FAFAFA]"
+              className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3.5 py-2 text-sm text-[#FAFAFA]"
             />
           </div>
           <div className="space-y-1.5">
@@ -79,7 +79,7 @@ export function SettingsTabs() {
               type="text"
               value={org}
               onChange={(e) => setOrg(e.target.value)}
-              className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3.5 py-2 text-sm text-[#FAFAFA]"
+              className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3.5 py-2 text-sm text-[#FAFAFA]"
             />
           </div>
         </div>
@@ -88,7 +88,7 @@ export function SettingsTabs() {
         </MagneticButton>
       </Tabs.Content>
 
-      <Tabs.Content value="account" className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 max-w-2xl space-y-5">
+      <Tabs.Content value="account" className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 max-w-2xl space-y-5">
         <h2 className="font-display text-lg font-bold text-[#FAFAFA]">Account & Security</h2>
         <div className="space-y-4">
           <div className="space-y-1.5">
@@ -100,7 +100,7 @@ export function SettingsTabs() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3.5 py-2 text-sm text-[#FAFAFA]"
+              className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3.5 py-2 text-sm text-[#FAFAFA]"
             />
           </div>
         </div>
@@ -109,7 +109,7 @@ export function SettingsTabs() {
         </MagneticButton>
       </Tabs.Content>
 
-      <Tabs.Content value="notifications" className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 max-w-2xl space-y-6">
+      <Tabs.Content value="notifications" className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 max-w-2xl space-y-6">
         <h2 className="font-display text-lg font-bold text-[#FAFAFA]">Pipeline Notifications</h2>
         <div className="space-y-4 divide-y divide-white/[0.06]">
           {[
@@ -144,9 +144,9 @@ export function SettingsTabs() {
                 checked={item.checked}
                 onCheckedChange={item.set}
                 aria-label={item.label}
-                className="relative h-6 w-11 shrink-0 rounded-full bg-white/10 transition-colors data-[state=checked]:bg-[#D4FF38] cursor-pointer"
+                className="relative h-6 w-11 shrink-0 rounded-full bg-white/10 transition-colors data-[state=checked]:bg-[#6366F1] cursor-pointer"
               >
-                <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-[#050505] transition-transform data-[state=checked]:translate-x-[22px]" />
+                <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-[#FAFAFA] transition-transform data-[state=checked]:translate-x-[22px]" />
               </Switch.Root>
             </div>
           ))}
@@ -156,13 +156,13 @@ export function SettingsTabs() {
         </MagneticButton>
       </Tabs.Content>
 
-      <Tabs.Content value="api" className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 max-w-2xl space-y-5">
+      <Tabs.Content value="api" className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 max-w-2xl space-y-5">
         <h2 className="font-display text-lg font-bold text-[#FAFAFA]">Programmatic Render API</h2>
         <p className="text-xs leading-relaxed text-[#A1A1AA]">
           Dispatch JSON movie definitions directly from your CMS or CI pipeline. Keep this key
           private on your server.
         </p>
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.11] bg-[#050505] px-4 py-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.11] bg-[#09090B] px-4 py-2.5">
           <code className="font-mono text-xs text-[#FAFAFA] truncate">{apiKey}</code>
           <button
             type="button"
@@ -173,13 +173,13 @@ export function SettingsTabs() {
             }}
             className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-[#FAFAFA] shrink-0 cursor-pointer"
           >
-            {copiedKey ? <Check className="h-3.5 w-3.5 text-[#22C55E]" /> : <Copy className="h-3.5 w-3.5" />}
+            {copiedKey ? <Check className="h-3.5 w-3.5 text-[#10B981]" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copiedKey ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
       </Tabs.Content>
 
-      <Tabs.Content value="danger" className="rounded-xl border border-[#EF4444]/30 bg-[#0B0B0D] p-6 max-w-2xl space-y-4">
+      <Tabs.Content value="danger" className="rounded-xl border border-[#EF4444]/30 bg-[#101015] p-6 max-w-2xl space-y-4">
         <h2 className="font-display text-lg font-bold text-[#EF4444]">Danger Zone</h2>
         <p className="text-sm text-[#A1A1AA]">
           Deleting this workspace permanently removes all private reels, templates, and scheduled

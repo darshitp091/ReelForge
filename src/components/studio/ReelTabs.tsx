@@ -16,10 +16,18 @@ interface ReelTabsProps {
 export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTabsProps) {
   const [viewMode, setViewMode] = useState<'mp4' | 'canvas'>('mp4');
   const hasExternalMp4 = Boolean(reel.render_url && /^https?:\/\//i.test(reel.render_url));
+  const w = reel.movie_definition.width || 1080;
+  const h = reel.movie_definition.height || 1920;
+  const frameSizeClass =
+    w > h
+      ? 'w-full max-w-[440px]'
+      : Math.abs(w - h) < 80
+        ? 'w-full max-w-[350px]'
+        : 'w-[280px] sm:w-[310px]';
 
   return (
     <Tabs.Root defaultValue="preview" className="space-y-6">
-      <Tabs.List className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1">
+      <Tabs.List className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1">
         {[
           { id: 'preview', label: 'Preview' },
           { id: 'code', label: 'Code (JSON)' },
@@ -29,7 +37,7 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
           <Tabs.Trigger
             key={tab.id}
             value={tab.id}
-            className="rounded-md px-4 py-2 text-xs font-semibold text-[#A1A1AA] transition-colors cursor-pointer data-[state=active]:bg-[#FAFAFA] data-[state=active]:text-[#050505] whitespace-nowrap"
+            className="rounded-md px-4 py-2 text-xs font-semibold text-[#A1A1AA] transition-colors cursor-pointer data-[state=active]:bg-[#6366F1] data-[state=active]:text-white whitespace-nowrap"
           >
             {tab.label}
           </Tabs.Trigger>
@@ -38,7 +46,13 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
 
       <Tabs.Content value="preview" className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
         <div className="lg:col-span-5 flex flex-col items-center gap-3">
-          <div className="w-[280px] sm:w-[310px] aspect-[9/16] rounded-[28px] border border-white/[0.12] bg-[#0B0B0D] p-2">
+          <div
+            style={{ aspectRatio: `${w} / ${h}` }}
+            className={cn(
+              frameSizeClass,
+              'rounded-2xl border border-white/[0.12] bg-[#101015] p-2 overflow-hidden'
+            )}
+          >
             {hasExternalMp4 && viewMode === 'mp4' ? (
               <video
                 key={reel.render_url}
@@ -47,7 +61,7 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
                 autoPlay
                 loop
                 playsInline
-                className="h-full w-full rounded-[22px] object-cover bg-[#050505]"
+                className="h-full w-full rounded-xl object-cover bg-[#09090B]"
               />
             ) : (
               <ReelVideoCanvas
@@ -55,19 +69,19 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
                 fallbackImage={reel.thumbnail_url}
                 autoPlay
                 showControls
-                className="h-full w-full rounded-[22px]"
+                className="h-full w-full rounded-xl"
               />
             )}
           </div>
           {hasExternalMp4 && (
-            <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1 text-[11px]">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1 text-[11px]">
               <button
                 type="button"
                 onClick={() => setViewMode('mp4')}
                 className={cn(
                   'rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors',
                   viewMode === 'mp4'
-                    ? 'bg-[#D4FF38] text-[#050505]'
+                    ? 'bg-[#6366F1] text-white'
                     : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                 )}
               >
@@ -79,7 +93,7 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
                 className={cn(
                   'rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors',
                   viewMode === 'canvas'
-                    ? 'bg-[#FAFAFA] text-[#050505]'
+                    ? 'bg-[#FAFAFA] text-[#09090B]'
                     : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                 )}
               >
@@ -89,18 +103,18 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
           )}
         </div>
 
-        <div className="lg:col-span-7 space-y-5 rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6">
+        <div className="lg:col-span-7 space-y-5 rounded-xl border border-white/[0.08] bg-[#101015] p-6">
           <h2 className="font-display text-lg font-bold text-[#FAFAFA]">Script & Metadata</h2>
           <p className="text-sm leading-relaxed text-[#A1A1AA]">{reel.script}</p>
           <dl className="grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 text-xs">
             <div>
-              <dt className="text-[#71717A]">Renderer Movie ID</dt>
+              <dt className="text-[#71717A]">Renderer Job ID</dt>
               <dd className="font-mono text-[#FAFAFA] mt-1">{reel.json2video_movie_id}</dd>
             </div>
             <div>
-              <dt className="text-[#71717A]">Resolution & FPS</dt>
+              <dt className="text-[#71717A]">Dimensions & FPS</dt>
               <dd className="font-mono text-[#FAFAFA] mt-1">
-                {reel.movie_definition.resolution} · {reel.movie_definition.fps} fps
+                {w}×{h} ({reel.aspect_ratio}) · {reel.movie_definition.fps} fps
               </dd>
             </div>
             <div>
@@ -127,14 +141,14 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
 
       <Tabs.Content value="activity" className="space-y-3">
         {activities.length === 0 ? (
-          <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-8 text-center text-sm text-[#A1A1AA]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-8 text-center text-sm text-[#A1A1AA]">
             No pipeline events logged for this reel yet.
           </div>
         ) : (
           activities.map((act) => (
             <div
               key={act.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-4"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#101015] p-4"
             >
               <div className="space-y-1">
                 <p className="text-sm font-medium text-[#FAFAFA]">{act.message}</p>
@@ -152,11 +166,11 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
 
       <Tabs.Content value="schedule" className="space-y-4">
         {schedules.length === 0 ? (
-          <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-8 text-center space-y-3">
+          <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-8 text-center space-y-3">
             <p className="text-sm text-[#A1A1AA]">This reel is not scheduled on any social channel.</p>
             <Link
               to="/studio/schedule"
-              className="inline-block rounded-lg border border-white/[0.12] bg-[#121216] px-4 py-2 text-xs font-semibold text-[#FAFAFA]"
+              className="inline-block rounded-lg border border-white/[0.12] bg-[#17171E] px-4 py-2 text-xs font-semibold text-[#FAFAFA]"
             >
               Open Schedule Calendar
             </Link>
@@ -165,7 +179,7 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
           schedules.map((sch) => (
             <div
               key={sch.id}
-              className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
                 <p className="font-semibold text-sm text-[#FAFAFA]">
@@ -173,7 +187,7 @@ export function ReelTabs({ reel, activities, schedules, onMovieUpdate }: ReelTab
                 </p>
                 <p className="text-xs text-[#A1A1AA]">{sch.caption}</p>
               </div>
-              <span className="font-mono text-xs tabular-nums text-[#D4FF38]">
+              <span className="font-mono text-xs tabular-nums text-[#818CF8]">
                 {formatDateShort(sch.scheduled_at)}
               </span>
             </div>

@@ -319,7 +319,7 @@ function buildFallbackStoryboard(
       search_query: query,
       duration: dur,
       animation: i % 2 === 0 ? 'ken-burns-in' : 'zoom-out',
-      accent_color: i === 0 ? '#D4FF38' : '#FAFAFA',
+      accent_color: i === 0 ? '#818CF8' : '#FAFAFA',
     });
   }
   return beats;
@@ -389,7 +389,7 @@ async function generateStoryboardWithGroq(params: {
               search_query: String(sc.search_query || params.prompt).trim().slice(0, 60),
               duration: Math.max(2.5, Math.round((Number(sc.duration) || 4) * scale * 10) / 10),
               animation: idx % 2 === 0 ? 'ken-burns-in' : 'zoom-out',
-              accent_color: idx === 0 || idx === rawScenes.length - 1 ? '#D4FF38' : '#FAFAFA',
+              accent_color: idx === 0 || idx === rawScenes.length - 1 ? '#818CF8' : '#FAFAFA',
             }));
             const fullScript = beats.map((b) => b.narration).join(' ');
             return { beats, script: fullScript, source: 'groq' };
@@ -589,14 +589,35 @@ async function resolveMultiSceneMedia(params: {
   return enriched;
 }
 
+function inferAspectRatioLabel(w: number, h: number): string {
+  const r = w / Math.max(1, h);
+  if (Math.abs(r - 9 / 16) < 0.04) return '9:16';
+  if (Math.abs(r - 16 / 9) < 0.04) return '16:9';
+  if (Math.abs(r - 1) < 0.04) return '1:1';
+  if (Math.abs(r - 4 / 5) < 0.04) return '4:5';
+  if (Math.abs(r - 4 / 3) < 0.04) return '4:3';
+  if (Math.abs(r - 3 / 4) < 0.04) return '3:4';
+  return `${w}:${h}`;
+}
+
 function buildMovieFromStoryboard(
   reelId: string,
   userId: string,
   beats: StoryboardBeat[],
-  appUrl: string
+  appUrl: string,
+  options?: {
+    width?: number;
+    height?: number;
+    aspectRatio?: string;
+    model?: string;
+  }
 ): Json2VideoMovieDefinition {
   const cleanAppUrl = appUrl.replace(/\/$/, '');
   const webhookUrl = `${cleanAppUrl}/api/webhooks/json2video`;
+  const targetWidth = Math.min(3840, Math.max(320, Math.round(options?.width || 1080)));
+  const targetHeight = Math.min(3840, Math.max(320, Math.round(options?.height || 1920)));
+  const aspectRatio = options?.aspectRatio || inferAspectRatioLabel(targetWidth, targetHeight);
+  const baseUnit = Math.min(targetWidth, targetHeight);
 
   const scenes: Json2VideoScene[] = beats.map((beat, idx) => {
     const mediaUrl = beat.media_url || ALL_STUDIO_BACKDROPS[idx % ALL_STUDIO_BACKDROPS.length];
@@ -605,7 +626,7 @@ function buildMovieFromStoryboard(
     return {
       id: beat.id || `scene_0${idx + 1}`,
       comment: `${beat.search_query} (${beat.media_source || 'media'})`,
-      'background-color': idx % 2 === 0 ? '#050505' : '#0B0B0D',
+      'background-color': idx % 2 === 0 ? '#09090B' : '#101015',
       duration: Math.max(2.5, Number(beat.duration) || 4),
       elements: [
         isVideoAsset
@@ -629,8 +650,11 @@ function buildMovieFromStoryboard(
         {
           type: 'text',
           text: beat.headline.toUpperCase().slice(0, 34),
-          position: { x: 540, y: idx % 2 === 0 ? 840 : 900 },
-          fontSize: idx === 0 ? 70 : 62,
+          position: {
+            x: Math.round(targetWidth / 2),
+            y: Math.round(targetHeight * (idx % 2 === 0 ? 0.44 : 0.47)),
+          },
+          fontSize: Math.max(32, Math.round(baseUnit * (idx === 0 ? 0.065 : 0.057))),
           color: beat.accent_color || '#FAFAFA',
           start: 0.25,
           duration: Math.max(1.8, (Number(beat.duration) || 4) - 0.5),
@@ -639,10 +663,13 @@ function buildMovieFromStoryboard(
     };
   });
 
+  const isClassicVertical = targetWidth === 1080 && targetHeight === 1920;
   const movie: Json2VideoMovieDefinition = {
-    resolution: 'instagram-story',
-    width: 1080,
-    height: 1920,
+    resolution: isClassicVertical ? '1080x1920' : `${targetWidth}x${targetHeight}`,
+    width: targetWidth,
+    height: targetHeight,
+    aspect_ratio: aspectRatio,
+    ...(options?.model ? { model: options.model } : {}),
     quality: 'high',
     fps: 60,
     id: reelId,
@@ -657,9 +684,9 @@ function buildMovieFromStoryboard(
         model: 'default',
         settings: {
           style: 'classic-progressive',
-          'font-size': 68,
+          'font-size': Math.max(28, Math.round(baseUnit * 0.06)),
           position: 'bottom-center',
-          'word-color': '#D4FF38',
+          'word-color': '#818CF8',
         },
       },
     ],
@@ -692,6 +719,10 @@ export async function planReelStoryboard(params: {
   tone: string;
   mediaUrls: string[];
   appUrl: string;
+  width?: number;
+  height?: number;
+  aspectRatio?: string;
+  model?: string;
 }): Promise<{
   script: string;
   storyboard: StoryboardBeat[];
@@ -722,23 +753,35 @@ export async function planReelStoryboard(params: {
     `draft_${crypto.randomBytes(4).toString('hex')}`,
     params.userId,
     resolvedBeats,
-    params.appUrl
+    params.appUrl,
+    {
+      width: params.width,
+      height: params.height,
+      aspectRatio: params.aspectRatio,
+      model: params.model,
+    }
   );
 
   return { script, storyboard: resolvedBeats, movie_definition, source };
 }
 
 function toJson2VideoApiPayload(movie: Json2VideoMovieDefinition): Record<string, unknown> {
+  const w = movie.width || 1080;
+  const h = movie.height || 1920;
+  const isDefaultVertical = w === 1080 && h === 1920;
+
   return {
     id: movie.id,
-    resolution: 'instagram-story',
+    ...(isDefaultVertical
+      ? { resolution: 'instagram-story' }
+      : { resolution: 'custom', width: w, height: h }),
     quality: movie.quality === 'draft' ? 'low' : 'high',
     'client-data': movie['client-data'],
     elements: movie.elements,
     scenes: movie.scenes.map((scene) => ({
       id: scene.id,
       comment: scene.comment,
-      'background-color': scene['background-color'] || '#050505',
+      'background-color': scene['background-color'] || '#09090B',
       duration: scene.duration,
       elements: scene.elements.map((el) => {
         if (el.type === 'image') {
@@ -768,7 +811,7 @@ function toJson2VideoApiPayload(movie: Json2VideoMovieDefinition): Record<string
           return {
             type: 'text',
             text: el.text,
-            position: el.position && el.position.y > 900 ? 'bottom-center' : 'center-center',
+            position: el.position && el.position.y > h * 0.55 ? 'bottom-center' : 'center-center',
             start: el.start ?? 0.2,
             duration: el.duration,
             settings: {
@@ -831,7 +874,7 @@ export async function finalizeReelSuccess(params: {
     reel_id: existing.id,
     render_job_id: params.jobId,
     credits_used: params.creditCost,
-    action: `JSON2Video 1080×1920 Render (${existing.duration_sec}s)`,
+    action: `Video ${existing.movie_definition?.width || 1080}×${existing.movie_definition?.height || 1920} Render (${existing.duration_sec}s)`,
     remaining_account_balance: nextBalance,
     created_at: new Date().toISOString(),
   });
@@ -1072,6 +1115,11 @@ export async function runReelGenerationPipeline(
   options?: {
     mediaUrls?: string[];
     customMovieDefinition?: Json2VideoMovieDefinition;
+    width?: number;
+    height?: number;
+    aspectRatio?: string;
+    model?: string;
+    negativePrompt?: string;
   }
 ): Promise<void> {
   try {
@@ -1211,7 +1259,12 @@ export async function runReelGenerationPipeline(
       const leadVisual = resolvedBeats.find((b) => b.media_url && !b.media_url.endsWith('.mp4'))?.media_url;
       if (leadVisual) thumbnailUrl = leadVisual;
 
-      movieDefinition = buildMovieFromStoryboard(reel.id, reel.user_id, resolvedBeats, appUrl);
+      movieDefinition = buildMovieFromStoryboard(reel.id, reel.user_id, resolvedBeats, appUrl, {
+        width: options?.width ?? reel.movie_definition?.width,
+        height: options?.height ?? reel.movie_definition?.height,
+        aspectRatio: options?.aspectRatio ?? reel.movie_definition?.aspect_ratio,
+        model: options?.model ?? reel.movie_definition?.model,
+      });
 
       await updateReelRecord(
         reel.id,
@@ -1232,7 +1285,7 @@ export async function runReelGenerationPipeline(
       pct: 60,
       job_status: 'queued',
       movie_definition: movieDefinition,
-      message: `Assembled ${movieDefinition.scenes.length} scenes (${statusSummary}) and queued for JSON2Video.`,
+      message: `Assembled ${movieDefinition.scenes.length} scenes (${statusSummary}) and queued for rendering.`,
     });
 
     // STAGE 3: Render (60 -> 95%)
@@ -1244,6 +1297,19 @@ export async function runReelGenerationPipeline(
           ? `${cleanAppUrl}/api/webhooks/deapi`
           : undefined;
 
+      const targetW = options?.width ?? movieDefinition.width ?? 1080;
+      const targetH = options?.height ?? movieDefinition.height ?? 1920;
+      const targetRatio =
+        options?.aspectRatio ||
+        movieDefinition.aspect_ratio ||
+        inferAspectRatioLabel(targetW, targetH);
+      const orientationCue =
+        targetW > targetH
+          ? `Widescreen ${targetRatio} cinematic`
+          : targetW === targetH
+            ? `Square ${targetRatio} centered`
+            : `Vertical ${targetRatio} cinematic`;
+
       const sceneVisualHints = movieDefinition.scenes
         .map((sc) => sc.comment || sc.elements.find((e) => e.type === 'text')?.text || '')
         .filter(Boolean)
@@ -1253,7 +1319,7 @@ export async function runReelGenerationPipeline(
       const aiVideoPrompt = [
         reel.prompt.trim(),
         sceneVisualHints ? `Visual progression: ${sceneVisualHints}.` : '',
-        `Cinematic vertical 9:16 composition, ${reel.tone} aesthetic, smooth camera motion, high detail.`,
+        `${orientationCue} composition, ${reel.tone} aesthetic, smooth camera motion, high detail.`,
       ]
         .filter(Boolean)
         .join(' ');
@@ -1264,6 +1330,11 @@ export async function runReelGenerationPipeline(
           .flatMap((s) => s.elements)
           .find((e) => e.type === 'image' && e.src)?.src;
 
+      const preferredModel = options?.model || movieDefinition.model;
+      const negPrompt =
+        options?.negativePrompt?.trim() ||
+        'blurry, distorted, low quality, watermark, static frame, jitter';
+
       try {
         const useImg2Video = reel.input_type === 'image' && Boolean(firstImageSrc);
         const submission = useImg2Video && firstImageSrc
@@ -1271,14 +1342,21 @@ export async function runReelGenerationPipeline(
               apiKey: deapiKey,
               imageUrl: firstImageSrc,
               prompt: aiVideoPrompt,
+              negativePrompt: negPrompt,
               durationSec: reel.duration_sec,
+              width: targetW,
+              height: targetH,
+              modelSlug: preferredModel,
               webhookUrl,
             })
           : await submitDeapiTextToVideo({
               apiKey: deapiKey,
               prompt: aiVideoPrompt,
-              negativePrompt: 'blurry, distorted, low quality, watermark, static frame, jitter',
+              negativePrompt: negPrompt,
               durationSec: reel.duration_sec,
+              width: targetW,
+              height: targetH,
+              modelSlug: preferredModel,
               webhookUrl,
             });
 

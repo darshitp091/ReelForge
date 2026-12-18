@@ -36,12 +36,12 @@ export function StudioReelsPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, category, or prompt..."
             aria-label="Search reels"
-            className="w-full rounded-lg border border-white/[0.09] bg-[#0B0B0D] pl-10 pr-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B]"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#101015] pl-10 pr-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1">
+          <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1">
             {(['all', 'text', 'image', 'video'] as const).map((t) => (
               <button
                 key={t}
@@ -50,7 +50,7 @@ export function StudioReelsPage() {
                 className={cn(
                   'rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer',
                   inputType === t
-                    ? 'bg-[#FAFAFA] text-[#050505]'
+                    ? 'bg-[#6366F1] text-[#FAFAFA]'
                     : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                 )}
               >
@@ -63,7 +63,7 @@ export function StudioReelsPage() {
             aria-label="Filter by pipeline stage"
             value={stage}
             onChange={(e) => setStage(e.target.value)}
-            className="rounded-lg border border-white/[0.09] bg-[#0B0B0D] px-3 py-2 text-xs text-[#FAFAFA]"
+            className="rounded-lg border border-white/[0.08] bg-[#101015] px-3 py-2 text-xs text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
           >
             <option value="all">All stages</option>
             <option value="ready">Ready</option>

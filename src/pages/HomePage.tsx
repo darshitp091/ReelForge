@@ -22,33 +22,33 @@ export function HomePage() {
     <>
       <Loader />
 
-      {/* Above-the-Fold Director Workbench (Flow + Runway + Krea synthesis) */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#050505] pt-8 pb-16 lg:pt-12 lg:pb-24">
+      {/* Above-the-Fold AI Video Playground Workbench */}
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#09090B] pt-8 pb-16 lg:pt-12 lg:pb-24">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 space-y-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-end">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[#A1A1AA]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D4FF38]" aria-hidden="true" />
-                <span>JSON2VIDEO COMPILER · 1080×1920 @ 60 FPS</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#6366F1]" aria-hidden="true" />
+                <span>DEAPI AI ENGINE · ADAPTIVE RATIOS · 60 FPS</span>
               </div>
               <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.5rem)] font-extrabold leading-[0.96] tracking-tight text-[#FAFAFA] [text-wrap:balance]">
-                Write the timeline. Render{' '}
-                <span className="text-[#D4FF38]">every frame</span> to spec.
+                Write the prompt. Render{' '}
+                <span className="text-[#818CF8]">any frame</span> to spec.
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
-                Zero pixel-diffusion guessing. Direct from prompt, stills, or video into an auditable
-                JSON movie definition with instant canvas preview and 60 fps cloud render.
+                Direct from text, stills, or video into crisp 9:16, 16:9, 1:1, or custom dimensions
+                backed by deAPI diffusion synthesis and auditable JSON timelines.
               </p>
             </div>
 
             <div className="lg:col-span-4 flex flex-wrap items-center gap-3 lg:justify-end">
               <MagneticButton to="/studio/create" className="px-6 py-3">
-                <span>Open Studio</span>
+                <span>Open Playground</span>
                 <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-5 py-3 text-sm font-semibold text-[#FAFAFA] hover:border-white/25 hover:bg-[#121216] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#101015] px-5 py-3 text-sm font-semibold text-[#FAFAFA] hover:border-[#6366F1]/50 hover:bg-[#17171E] transition-colors whitespace-nowrap shrink-0"
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>Watch Reels</span>
@@ -56,22 +56,21 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Embedded live director dock + JSON/Canvas split directly above the fold */}
           <TryItBar embedded />
         </div>
       </section>
 
       <MarqueeStrip />
 
-      {/* Higgsfield-inspired Vertical Reel Showcase Wall */}
+      {/* Public Gallery Showcase */}
       <section
         aria-labelledby="gallery-preview-heading"
-        className="border-b border-white/[0.08] bg-[#050505] py-20 lg:py-24"
+        className="border-b border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
       >
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 space-y-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-xs text-[#D4FF38]">Director Showcase</p>
+              <p className="font-mono text-xs text-[#818CF8]">Director Showcase</p>
               <h2
                 id="gallery-preview-heading"
                 className="font-display text-3xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-5xl [text-wrap:balance]"
@@ -81,7 +80,7 @@ export function HomePage() {
             </div>
             <Link
               to="/gallery"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FAFAFA] hover:text-[#D4FF38] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FAFAFA] hover:text-[#818CF8] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Browse all public cuts</span>
               <ArrowRight className="h-4 w-4" />
@@ -100,14 +99,14 @@ export function HomePage() {
 
       <BentoFeatureGrid />
 
-      {/* Quiet Editorial Closing Band */}
-      <section className="bg-[#0B0B0D] py-20 lg:py-24 border-t border-white/[0.08]">
+      {/* Closing Band */}
+      <section className="bg-[#101015] py-20 lg:py-24 border-t border-white/[0.08]">
         <div className="mx-auto max-w-[920px] px-5 text-center space-y-6">
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-5xl [text-wrap:balance]">
-            Ready to compile your next deterministic reel?
+            Ready to generate your next video?
           </h2>
           <p className="mx-auto max-w-lg text-sm sm:text-base text-[#A1A1AA]">
-            Open the Studio darkroom, inspect every frame in JSON, and export crisp 60 fps vertical
+            Open the Studio playground, pick any aspect ratio or resolution, and render crisp MP4
             masters in seconds.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
@@ -117,7 +116,7 @@ export function HomePage() {
             </MagneticButton>
             <Link
               to="/pricing"
-              className="rounded-lg border border-white/[0.12] bg-[#121216] px-6 py-3.5 text-sm font-semibold text-[#FAFAFA] hover:border-white/25 transition-colors"
+              className="rounded-lg border border-white/[0.12] bg-[#17171E] px-6 py-3.5 text-sm font-semibold text-[#FAFAFA] hover:border-[#6366F1]/50 transition-colors"
             >
               View Plans
             </Link>

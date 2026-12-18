@@ -2,17 +2,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-0: #050505;
-  --bg-1: #0B0B0D;
-  --bg-2: #121216;
-  --border: rgba(255, 255, 255, 0.09);
+  --bg-0: #09090B;
+  --bg-1: #101015;
+  --bg-2: #17171E;
+  --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text-0: #FAFAFA;
   --text-1: #A1A1AA;
   --text-2: #52525B;
-  --accent-volt: #D4FF38;
-  --accent-ink: #050505;
-  --status-green: #22C55E;
+  --accent-volt: #6366F1;
+  --accent-soft: #818CF8;
+  --accent-ink: #FAFAFA;
+  --status-green: #10B981;
   --status-amber: #F59E0B;
   --status-red: #EF4444;
 }
@@ -41,24 +42,24 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #D4FF38;
+    outline: 2px solid #6366F1;
     outline-offset: 2px;
   }
 }
 
 .aurora-text {
-  color: #D4FF38;
+  color: #818CF8;
 }
 
 .aurora-btn {
-  background-color: #FAFAFA;
-  color: #050505;
+  background-color: #6366F1;
+  color: #FAFAFA;
   transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aurora-btn:hover {
-  background-color: #D4FF38;
-  color: #050505;
+  background-color: #5558EB;
+  color: #FAFAFA;
 }
 
 .aurora-border {

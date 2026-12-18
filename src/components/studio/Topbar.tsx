@@ -22,13 +22,13 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
   })();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#050505]/95 backdrop-blur-md px-5 sm:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#09090B]/95 backdrop-blur-md px-5 sm:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobile}
           aria-label="Open studio navigation"
-          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.09] bg-[#0B0B0D] text-[#FAFAFA] cursor-pointer"
+          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.09] bg-[#101015] text-[#FAFAFA] cursor-pointer"
         >
           <Menu className="h-4 w-4" />
         </button>

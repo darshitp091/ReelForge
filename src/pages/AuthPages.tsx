@@ -49,7 +49,7 @@ export function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
@@ -58,7 +58,7 @@ export function LoginPage() {
             <label htmlFor="login-password" className="block text-xs font-medium text-[#A1A1AA]">
               Password
             </label>
-            <Link to="/forgot-password" className="text-xs text-[#D4FF38] hover:underline">
+            <Link to="/forgot-password" className="text-xs text-[#818CF8] hover:underline">
               Forgot password?
             </Link>
           </div>
@@ -68,7 +68,7 @@ export function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
@@ -78,7 +78,7 @@ export function LoginPage() {
 
         <p className="text-center text-xs text-[#A1A1AA]">
           New to ReelForge?{' '}
-          <Link to="/signup" className="font-semibold text-[#FAFAFA] hover:text-[#D4FF38]">
+          <Link to="/signup" className="font-semibold text-[#FAFAFA] hover:text-[#818CF8]">
             Create an account
           </Link>
         </p>
@@ -135,7 +135,7 @@ export function SignupPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Maya Chen"
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
@@ -150,7 +150,7 @@ export function SignupPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="maya@company.com"
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
@@ -166,7 +166,7 @@ export function SignupPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Minimum 8 characters"
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
 
@@ -176,7 +176,7 @@ export function SignupPage() {
 
         <p className="text-center text-xs text-[#A1A1AA]">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-[#FAFAFA] hover:text-[#D4FF38]">
+          <Link to="/login" className="font-semibold text-[#FAFAFA] hover:text-[#818CF8]">
             Sign in
           </Link>
         </p>
@@ -200,8 +200,8 @@ export function ForgotPasswordPage() {
       subtitle="Enter the email attached to your ReelForge account."
     >
       {sent ? (
-        <div className="rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/10 p-6 space-y-4">
-          <div className="flex items-center gap-2 text-[#22C55E] text-sm font-semibold">
+        <div className="rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 p-6 space-y-4">
+          <div className="flex items-center gap-2 text-[#10B981] text-sm font-semibold">
             <CheckCircle2 className="h-4 w-4" />
             <span>Reset link prepared</span>
           </div>
@@ -211,7 +211,7 @@ export function ForgotPasswordPage() {
           </p>
           <Link
             to="/reset-password"
-            className="inline-block text-xs font-semibold text-[#D4FF38] hover:underline"
+            className="inline-block text-xs font-semibold text-[#818CF8] hover:underline"
           >
             Preview reset password screen →
           </Link>
@@ -229,7 +229,7 @@ export function ForgotPasswordPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@studio.com"
-              className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#D4FF38]/60 focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
             />
           </div>
           <MagneticButton type="submit" className="w-full justify-center py-3">
@@ -283,7 +283,7 @@ export function ResetPasswordPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
         <div className="space-y-2">
@@ -296,7 +296,7 @@ export function ResetPasswordPage() {
             required
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="w-full rounded-lg border border-white/[0.11] bg-[#0B0B0D] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#D4FF38]/60 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.11] bg-[#101015] px-4 py-2.5 text-sm text-[#FAFAFA] focus:border-[#6366F1] focus:outline-none"
           />
         </div>
         <MagneticButton type="submit" className="w-full justify-center py-3">
@@ -318,8 +318,8 @@ export function AuthCallbackPage() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#050505] px-6 text-center space-y-4">
-      <div className="h-10 w-10 rounded-lg border-2 border-[#D4FF38] border-t-transparent animate-spin" />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090B] px-6 text-center space-y-4">
+      <div className="h-10 w-10 rounded-lg border-2 border-[#6366F1] border-t-transparent animate-spin" />
       <h1 className="font-display text-2xl font-bold text-[#FAFAFA]">Completing sign-in</h1>
       <p className="text-sm text-[#A1A1AA]">Redirecting to your ReelForge Studio workspace…</p>
     </div>

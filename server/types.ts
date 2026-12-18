@@ -33,11 +33,13 @@ export interface Json2VideoScene {
 }
 
 export interface Json2VideoMovieDefinition {
-  resolution: 'instagram-story' | 'custom' | '1080x1920';
+  resolution: string;
   width?: number;
   height?: number;
+  aspect_ratio?: string;
+  model?: string;
   quality: 'high' | 'medium' | 'draft';
-  fps?: 60 | 30;
+  fps?: 60 | 30 | 24;
   id?: string;
   'client-data'?: Record<string, unknown>;
   elements?: Array<{

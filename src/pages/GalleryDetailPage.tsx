@@ -39,7 +39,7 @@ export function GalleryDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-20">
-        <div className="h-[420px] rounded-xl border border-white/[0.09] bg-[#0B0B0D] animate-pulse" />
+        <div className="h-[420px] rounded-xl border border-white/[0.08] bg-[#101015] animate-pulse" />
       </div>
     );
   }
@@ -53,7 +53,7 @@ export function GalleryDetailPage() {
         </p>
         <Link
           to="/gallery"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#D4FF38]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#818CF8]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Gallery</span>
@@ -62,8 +62,12 @@ export function GalleryDetailPage() {
     );
   }
 
+  const canvasW = item.movie_definition.width || 1080;
+  const canvasH = item.movie_definition.height || 1920;
+  const isLandscape = canvasW > canvasH;
+
   return (
-    <div className="bg-[#050505] py-12 lg:py-20">
+    <div className="bg-[#09090B] py-12 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-10">
         <Link
           to="/gallery"
@@ -78,7 +82,11 @@ export function GalleryDetailPage() {
           <div className="lg:col-span-5 flex justify-center">
             <motion.div
               layoutId={`gallery-card-${item.id}`}
-              className="w-[290px] sm:w-[320px] aspect-[9/16] rounded-[28px] border border-white/[0.12] bg-[#0B0B0D] p-2 shadow-2xl"
+              style={{ aspectRatio: `${canvasW} / ${canvasH}` }}
+              className={cn(
+                'rounded-[28px] border border-white/[0.12] bg-[#101015] p-2 shadow-2xl',
+                isLandscape ? 'w-full max-w-[460px]' : 'w-[290px] sm:w-[320px]'
+              )}
             >
               <ReelVideoCanvas
                 movie={item.movie_definition}
@@ -124,11 +132,11 @@ export function GalleryDetailPage() {
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-4 py-2.5 text-sm font-medium text-[#FAFAFA] hover:bg-[#121216] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#101015] px-4 py-2.5 text-sm font-medium text-[#FAFAFA] hover:bg-[#17171E] transition-colors cursor-pointer"
                 >
                   {shared ? (
                     <>
-                      <Check className="h-4 w-4 text-[#22C55E]" />
+                      <Check className="h-4 w-4 text-[#10B981]" />
                       <span>Link Copied</span>
                     </>
                   ) : (
@@ -142,12 +150,12 @@ export function GalleryDetailPage() {
             </div>
 
             <Tabs.Root defaultValue="code" className="space-y-4">
-              <Tabs.List className="inline-flex items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1">
+              <Tabs.List className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1">
                 <Tabs.Trigger
                   value="code"
                   className={cn(
                     'rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer',
-                    'text-[#A1A1AA] data-[state=active]:bg-[#FAFAFA] data-[state=active]:text-[#050505]'
+                    'text-[#A1A1AA] data-[state=active]:bg-[#6366F1] data-[state=active]:text-[#FAFAFA]'
                   )}
                 >
                   Code (movie_definition)
@@ -156,7 +164,7 @@ export function GalleryDetailPage() {
                   value="script"
                   className={cn(
                     'rounded-md px-4 py-2 text-xs font-semibold transition-colors cursor-pointer',
-                    'text-[#A1A1AA] data-[state=active]:bg-[#FAFAFA] data-[state=active]:text-[#050505]'
+                    'text-[#A1A1AA] data-[state=active]:bg-[#6366F1] data-[state=active]:text-[#FAFAFA]'
                   )}
                 >
                   Source Script
@@ -173,8 +181,8 @@ export function GalleryDetailPage() {
               </Tabs.Content>
 
               <Tabs.Content value="script">
-                <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 space-y-3">
-                  <p className="font-mono text-xs text-[#D4FF38]">Narration & Prompt Input</p>
+                <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 space-y-3">
+                  <p className="font-mono text-xs text-[#818CF8]">Narration & Prompt Input</p>
                   <p className="text-base leading-relaxed text-[#FAFAFA]">{item.script}</p>
                 </div>
               </Tabs.Content>

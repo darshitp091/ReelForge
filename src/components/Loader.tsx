@@ -62,7 +62,7 @@ export function Loader({ onComplete }: { onComplete?: () => void }) {
           aria-label="Loading ReelForge"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050505] px-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#09090B] px-6"
         >
           <div className="flex flex-col items-center gap-8">
             {/* Assembling geometric reel frame */}
@@ -77,7 +77,7 @@ export function Loader({ onComplete }: { onComplete?: () => void }) {
                 initial={{ x: -16, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -left-1 top-3 h-2.5 w-2.5 rounded-sm bg-[#D4FF38]"
+                className="absolute -left-1 top-3 h-2.5 w-2.5 rounded-sm bg-[#6366F1]"
               />
               <motion.div
                 initial={{ x: 16, opacity: 0 }}
@@ -94,7 +94,7 @@ export function Loader({ onComplete }: { onComplete?: () => void }) {
               <div className="flex items-center gap-4">
                 <div className="h-[2px] w-40 overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full bg-[#D4FF38] transition-all duration-75"
+                    className="h-full bg-[#6366F1] transition-all duration-75"
                     style={{ width: `${progress}%` }}
                   />
                 </div>

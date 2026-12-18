@@ -101,7 +101,7 @@ export function StudioReelDetailPage() {
     return (
       <div className="space-y-4 py-12 text-center">
         <h1 className="font-display text-2xl font-bold text-[#FAFAFA]">Reel not found</h1>
-        <Link to="/studio/reels" className="text-sm text-[#D4FF38] hover:underline">
+        <Link to="/studio/reels" className="text-sm text-[#818CF8] hover:underline">
           ← Back to Reels Library
         </Link>
       </div>
@@ -125,13 +125,13 @@ export function StudioReelDetailPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex items-center gap-2.5 rounded-lg border border-white/[0.09] bg-[#0B0B0D] px-3.5 py-2 text-xs text-[#FAFAFA] cursor-pointer">
+          <label className="inline-flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#101015] px-3.5 py-2 text-xs text-[#FAFAFA] cursor-pointer">
             <span>Public gallery</span>
             <Switch.Root
               checked={reel.is_public}
               onCheckedChange={handleTogglePublic}
               aria-label="Toggle public gallery visibility"
-              className="relative h-5 w-9 rounded-full bg-white/10 transition-colors data-[state=checked]:bg-[#22C55E]"
+              className="relative h-5 w-9 rounded-full bg-white/10 transition-colors data-[state=checked]:bg-[#10B981]"
             >
               <Switch.Thumb className="block h-4 w-4 translate-x-0.5 rounded-full bg-white transition-transform data-[state=checked]:translate-x-[18px]" />
             </Switch.Root>
@@ -140,7 +140,7 @@ export function StudioReelDetailPage() {
           <button
             type="button"
             onClick={handleDownloadSpec}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:bg-[#121216] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#101015] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:bg-[#17171E] transition-colors cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download JSON</span>
@@ -178,7 +178,7 @@ export function StudioReelDetailPage() {
               type="button"
               onClick={() => setConfirmDelete(true)}
               aria-label="Delete reel"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0B0B0D] px-3 py-2 text-xs text-[#A1A1AA] hover:border-[#EF4444]/40 hover:text-[#EF4444] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101015] px-3 py-2 text-xs text-[#A1A1AA] hover:border-[#EF4444]/40 hover:text-[#EF4444] transition-colors cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Delete</span>
@@ -188,7 +188,7 @@ export function StudioReelDetailPage() {
       </div>
 
       {downloadNote && (
-        <div className="rounded-lg border border-[#22C55E]/40 bg-[#22C55E]/10 px-4 py-2 text-xs text-[#22C55E]">
+        <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-2 text-xs text-[#10B981]">
           {downloadNote}
         </div>
       )}
@@ -198,14 +198,15 @@ export function StudioReelDetailPage() {
           role="alert"
           className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-xs text-[#EF4444]"
         >
-          {pipelineError || 'Render job failed after 3 attempts. Inspect Activity tab for JSON2Video diagnostics.'}
+          {pipelineError || 'Render job failed after 3 attempts. Inspect Activity tab for diagnostics.'}
         </div>
       )}
 
       {reel.render_url && reel.stage === 'ready_to_publish' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/10 px-4 py-2.5 text-xs">
-          <span className="text-[#22C55E] font-medium">
-            MP4 render master ready ({reel.duration_sec}s · 1080×1920)
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-2.5 text-xs">
+          <span className="text-[#10B981] font-medium">
+            MP4 render master ready ({reel.duration_sec}s · {reel.movie_definition.width || 1080}×
+            {reel.movie_definition.height || 1920} · {reel.aspect_ratio || '9:16'})
           </span>
           <span className="font-mono text-[#A1A1AA] truncate max-w-md">{reel.render_url}</span>
         </div>

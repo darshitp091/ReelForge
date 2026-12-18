@@ -43,7 +43,7 @@ function drawFrameToScreenCanvas(
     elapsed += sc.duration;
   }
 
-  ctx.fillStyle = activeScene?.background_color || activeScene?.['background-color'] || '#050505';
+  ctx.fillStyle = activeScene?.background_color || activeScene?.['background-color'] || '#09090B';
   ctx.fillRect(0, 0, w, h);
   if (!activeScene) return;
 
@@ -69,8 +69,8 @@ function drawFrameToScreenCanvas(
         ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
       } else {
         const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, '#0B0B0D');
-        g.addColorStop(1, '#121216');
+        g.addColorStop(0, '#101015');
+        g.addColorStop(1, '#17171E');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
       }
@@ -120,7 +120,7 @@ function drawFrameToScreenCanvas(
   const pct = currentTime / totalDuration;
   ctx.fillStyle = 'rgba(255,255,255,0.16)';
   ctx.fillRect(0, h - 4, w, 4);
-  ctx.fillStyle = '#D4FF38';
+  ctx.fillStyle = '#6366F1';
   ctx.fillRect(0, h - 4, w * pct, 4);
 }
 
@@ -190,10 +190,10 @@ export function Hero3D({ movie, fallbackImage }: Hero3DProps) {
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const hemi = new THREE.HemisphereLight(0xfafafa, 0x050505, 0.85);
+    const hemi = new THREE.HemisphereLight(0xfafafa, 0x09090b, 0.85);
     scene.add(hemi);
 
-    const rimLight = new THREE.DirectionalLight(0xd4ff38, 1.15);
+    const rimLight = new THREE.DirectionalLight(0x6366f1, 1.25);
     rimLight.position.set(-4, 2, -4);
     scene.add(rimLight);
 
@@ -325,8 +325,8 @@ export function Hero3D({ movie, fallbackImage }: Hero3DProps) {
     // 7. Subtle orbiting torus ring accent behind phone
     const haloGeo = new THREE.TorusGeometry(1.85, 0.008, 12, 96);
     const haloMat = new THREE.MeshStandardMaterial({
-      color: 0xd4ff38,
-      emissive: 0xd4ff38,
+      color: 0x6366f1,
+      emissive: 0x6366f1,
       emissiveIntensity: 0.35,
       roughness: 0.3,
       metalness: 0.8,
@@ -445,7 +445,7 @@ export function Hero3D({ movie, fallbackImage }: Hero3DProps) {
 
   if (reducedMotion || webglUnavailable) {
     return (
-      <div className="relative mx-auto w-[270px] sm:w-[300px] aspect-[9/16] rounded-[34px] border-4 border-[#27272A] bg-[#050505] p-2 shadow-2xl">
+      <div className="relative mx-auto w-[270px] sm:w-[300px] aspect-[9/16] rounded-[34px] border-4 border-[#27272A] bg-[#09090B] p-2 shadow-2xl">
         <ReelVideoCanvas
           movie={movie}
           fallbackImage={fallbackImage}

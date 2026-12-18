@@ -11,9 +11,9 @@ interface AuthSplitLayoutProps {
 
 export function AuthSplitLayout({ title, subtitle, children }: AuthSplitLayoutProps) {
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#050505]">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#09090B]">
       {/* Left: Brand & live motion specimen */}
-      <div className="hidden lg:flex lg:col-span-6 flex-col justify-between border-r border-white/[0.09] bg-[#0B0B0D] p-12">
+      <div className="hidden lg:flex lg:col-span-6 flex-col justify-between border-r border-white/[0.08] bg-[#101015] p-12">
         <Link
           to="/"
           className="font-display text-2xl font-extrabold tracking-tight text-[#FAFAFA]"
@@ -22,7 +22,7 @@ export function AuthSplitLayout({ title, subtitle, children }: AuthSplitLayoutPr
         </Link>
 
         <div className="my-auto flex flex-col items-center gap-8 py-8">
-          <div className="w-[240px] aspect-[9/16] rounded-[28px] border border-white/[0.14] bg-[#050505] p-2 shadow-2xl">
+          <div className="w-[240px] aspect-[9/16] rounded-[28px] border border-white/[0.14] bg-[#09090B] p-2 shadow-2xl">
             <ReelVideoCanvas
               movie={HERO_MOVIE_DEFINITION}
               fallbackImage={GENERATED_IMAGES.architecture}
@@ -42,7 +42,7 @@ export function AuthSplitLayout({ title, subtitle, children }: AuthSplitLayoutPr
         </div>
 
         <p className="text-xs text-[#52525B] font-mono">
-          1080×1920 @ 60 fps · © {new Date().getFullYear()} ReelForge
+          Adaptive W×H @ 60 fps · © {new Date().getFullYear()} ReelForge
         </p>
       </div>
 

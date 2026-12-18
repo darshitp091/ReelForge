@@ -18,8 +18,8 @@ export function PricingCard({ plan, billingCycle, onSelect }: PricingCardProps) 
       className={cn(
         'flex flex-col justify-between rounded-xl border p-7 transition-colors',
         plan.highlighted
-          ? 'border-[#D4FF38]/70 bg-[#121216]'
-          : 'border-white/[0.09] bg-[#0B0B0D]'
+          ? 'border-[#6366F1]/70 bg-[#17171E]'
+          : 'border-white/[0.08] bg-[#101015]'
       )}
     >
       <div className="space-y-6">
@@ -27,7 +27,7 @@ export function PricingCard({ plan, billingCycle, onSelect }: PricingCardProps) 
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-display text-2xl font-bold text-[#FAFAFA]">{plan.name}</h3>
             {plan.highlighted && (
-              <span className="font-mono text-xs text-[#D4FF38]">Recommended</span>
+              <span className="font-mono text-xs text-[#818CF8]">Recommended</span>
             )}
           </div>
           <p className="text-xs text-[#A1A1AA]">{plan.target_audience}</p>
@@ -76,14 +76,14 @@ export function PricingCard({ plan, billingCycle, onSelect }: PricingCardProps) 
           <button
             type="button"
             onClick={() => onSelect(plan)}
-            className="w-full rounded-lg border border-white/[0.14] bg-[#121216] px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="w-full rounded-lg border border-white/[0.12] bg-[#17171E] px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             {plan.cta_label}
           </button>
         ) : (
           <Link
             to="/signup"
-            className="block w-full text-center rounded-lg border border-white/[0.14] bg-[#121216] px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-white/[0.08] transition-colors"
+            className="block w-full text-center rounded-lg border border-white/[0.12] bg-[#17171E] px-4 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-white/[0.08] transition-colors"
           >
             {plan.cta_label}
           </Link>

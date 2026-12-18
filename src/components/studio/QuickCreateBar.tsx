@@ -21,9 +21,9 @@ export function QuickCreateBar() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-4 sm:p-5 flex flex-col gap-3 lg:flex-row lg:items-center"
+      className="rounded-xl border border-white/[0.08] bg-[#101015] p-4 sm:p-5 flex flex-col gap-3 lg:flex-row lg:items-center"
     >
-      <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#050505] p-1 shrink-0">
+      <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1 shrink-0">
         {(['text', 'image', 'video'] as InputType[]).map((t) => (
           <button
             key={t}
@@ -32,7 +32,7 @@ export function QuickCreateBar() {
             className={cn(
               'rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer',
               inputType === t
-                ? 'bg-[#FAFAFA] text-[#050505]'
+                ? 'bg-[#6366F1] text-[#FAFAFA]'
                 : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
             )}
           >
@@ -45,9 +45,9 @@ export function QuickCreateBar() {
         type="text"
         value={prompt}
         onChange={(e) => setPrompt(e.target.value)}
-        placeholder="Quick-start a deterministic reel: describe hook, pacing, or visual brief..."
+        placeholder="Quick-start an AI video: describe subject, motion, or visual brief..."
         aria-label="Quick create prompt"
-        className="flex-1 rounded-lg border border-white/[0.09] bg-[#050505] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#D4FF38]/60 focus:outline-none"
+        className="flex-1 rounded-lg border border-white/[0.09] bg-[#09090B] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
       />
 
       <MagneticButton type="submit" className="px-5 py-2.5">

@@ -35,7 +35,7 @@ export function PublicLayout() {
   }, [reducedMotion]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#050505] text-[#FAFAFA]">
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
       <Navbar />
       <main id="main-content" className="flex-1 pt-16">
         <Outlet />

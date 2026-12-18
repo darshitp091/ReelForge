@@ -85,7 +85,7 @@ export function StudioOverviewPage() {
             <h2 className="font-display text-xl font-bold text-[#FAFAFA]">Recent Reels</h2>
             <Link
               to="/studio/reels"
-              className="text-xs font-semibold text-[#D4FF38] hover:underline"
+              className="text-xs font-semibold text-[#818CF8] hover:underline"
             >
               View all ({reels.length}) →
             </Link>
@@ -95,7 +95,7 @@ export function StudioOverviewPage() {
 
         <div className="xl:col-span-4 space-y-4">
           <h2 className="font-display text-xl font-bold text-[#FAFAFA]">Pipeline Activity</h2>
-          <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] divide-y divide-white/[0.06]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#101015] divide-y divide-white/[0.06]">
             {activity.map((item) => (
               <Link
                 key={item.id}

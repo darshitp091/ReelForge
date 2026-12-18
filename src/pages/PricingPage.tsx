@@ -9,7 +9,7 @@ import { cn } from '../lib/utils';
 const COMPARISON_ROWS = [
   { metric: 'Monthly render credits', free: '30 credits', creator: '250 credits', pro: '1,200 credits' },
   { metric: 'Max export duration', free: '15 seconds', creator: '60 seconds', pro: '120 seconds' },
-  { metric: 'Frame rate & resolution', free: '1080×1920 @ 30fps', creator: '1080×1920 @ 60fps', pro: '4K Vertical @ 60fps' },
+  { metric: 'Aspect ratios & output', free: '9:16, 16:9, 1:1 @ 30fps', creator: 'All ratios & custom @ 60fps', pro: '4K Adaptive @ 60fps' },
   { metric: 'Live JSON movie inspector', free: 'Included', creator: 'Included', pro: 'Included' },
   { metric: 'Saved templates & presets', free: 'Up to 3', creator: 'Unlimited', pro: 'Unlimited + Team' },
   { metric: 'Multi-platform scheduler', free: '—', creator: 'Instagram, TikTok, Shorts', pro: 'All + Webhook API' },
@@ -40,11 +40,11 @@ export function PricingPage() {
   }, []);
 
   return (
-    <div className="bg-[#050505] pb-24">
+    <div className="bg-[#09090B] pb-24">
       <section className="border-b border-white/[0.08] py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="space-y-4 max-w-2xl">
-            <p className="font-mono text-xs text-[#D4FF38]">Plans & Render Credits</p>
+            <p className="font-mono text-xs text-[#818CF8]">Plans & Render Credits</p>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl [text-wrap:balance]">
               Simple compute pricing.
             </h1>
@@ -56,7 +56,7 @@ export function PricingPage() {
           <div
             role="group"
             aria-label="Billing cycle"
-            className="inline-flex items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B0D] p-1 self-start"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101015] p-1 self-start"
           >
             <button
               type="button"
@@ -64,7 +64,7 @@ export function PricingPage() {
               className={cn(
                 'rounded-md px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer',
                 billing === 'monthly'
-                  ? 'bg-[#FAFAFA] text-[#050505]'
+                  ? 'bg-[#6366F1] text-[#FAFAFA]'
                   : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
               )}
             >
@@ -76,7 +76,7 @@ export function PricingPage() {
               className={cn(
                 'rounded-md px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer',
                 billing === 'annual'
-                  ? 'bg-[#FAFAFA] text-[#050505]'
+                  ? 'bg-[#6366F1] text-[#FAFAFA]'
                   : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
               )}
             >
@@ -99,10 +99,10 @@ export function PricingPage() {
         <h2 className="font-display text-2xl font-bold text-[#FAFAFA]">
           Plan limits comparison
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-white/[0.09] bg-[#0B0B0D]">
+        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#101015]">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.08] bg-[#121216] text-xs font-semibold text-[#FAFAFA]">
+              <tr className="border-b border-white/[0.08] bg-[#17171E] text-xs font-semibold text-[#FAFAFA]">
                 <th className="px-6 py-4">Specification</th>
                 <th className="px-6 py-4">Starter</th>
                 <th className="px-6 py-4">Creator</th>
@@ -137,7 +137,7 @@ export function PricingPage() {
             <Accordion.Item
               key={item.q}
               value={`pfaq-${idx}`}
-              className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] overflow-hidden"
+              className="rounded-xl border border-white/[0.08] bg-[#101015] overflow-hidden"
             >
               <Accordion.Header>
                 <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-display text-base font-bold text-[#FAFAFA] cursor-pointer">

@@ -122,9 +122,27 @@ export async function fetchDeapiModels(apiKey: string): Promise<DeapiModelSpec[]
   return items;
 }
 
+export async function listDeapiVideoModels(apiKey?: string): Promise<DeapiModelSpec[]> {
+  if (!apiKey) {
+    return [FALLBACK_VIDEO_MODEL];
+  }
+  try {
+    const models = await fetchDeapiModels(apiKey);
+    const videoModels = models.filter(
+      (m) =>
+        Array.isArray(m.inference_types) &&
+        (m.inference_types.includes('txt2video') || m.inference_types.includes('img2video'))
+    );
+    return videoModels.length > 0 ? videoModels : [FALLBACK_VIDEO_MODEL];
+  } catch {
+    return [FALLBACK_VIDEO_MODEL];
+  }
+}
+
 export async function selectDeapiVideoModel(
   apiKey: string,
-  inferenceType: 'txt2video' | 'img2video'
+  inferenceType: 'txt2video' | 'img2video',
+  preferredSlug?: string
 ): Promise<DeapiModelSpec> {
   const models = await fetchDeapiModels(apiKey);
   const candidates = models.filter(
@@ -135,7 +153,12 @@ export async function selectDeapiVideoModel(
     return FALLBACK_VIDEO_MODEL;
   }
 
-  // Prefer production standard models & distilled fast video models (e.g. LTX / FLUX / Kling)
+  if (preferredSlug) {
+    const exact = candidates.find((m) => m.slug === preferredSlug);
+    if (exact) return exact;
+  }
+
+  // Prefer production standard models & distilled fast video models (e.g. LTX / MiniMax)
   const score = (m: DeapiModelSpec): number => {
     let s = 0;
     if (m.status === 'standard_model') s += 40;
@@ -166,46 +189,63 @@ export async function selectDeapiImageModel(apiKey: string): Promise<DeapiModelS
   return candidates[0];
 }
 
-function snapDown(value: number, step: number, min: number, max: number): number {
+function snapToStep(value: number, step: number, min: number, max: number): number {
   const safeStep = Math.max(1, step);
-  const snapped = Math.floor(value / safeStep) * safeStep;
   const minAligned = Math.ceil(min / safeStep) * safeStep;
   const maxAligned = Math.floor(max / safeStep) * safeStep;
+  const snapped = Math.round(value / safeStep) * safeStep;
   return Math.max(minAligned, Math.min(maxAligned, snapped));
 }
 
-export function buildPortraitVideoParams(model: DeapiModelSpec, requestedDurationSec: number) {
+export function buildVideoParams(
+  model: DeapiModelSpec,
+  requestedDurationSec: number,
+  targetWidth = 1080,
+  targetHeight = 1920,
+  options?: { steps?: number; seed?: number }
+) {
   const limits = model.info?.limits || {};
   const defaults = model.info?.defaults || {};
   const features = model.info?.features || {};
 
   const step = limits.dimension_multiple || limits.resolution_step || 64;
-  const minW = limits.min_width || 256;
-  const maxW = limits.max_width || 1024;
-  const minH = limits.min_height || 256;
-  const maxH = limits.max_height || 1024;
+  const minW = Math.ceil((limits.min_width || 256) / step) * step;
+  const maxW = Math.floor((limits.max_width || 1344) / step) * step;
+  const minH = Math.ceil((limits.min_height || 256) / step) * step;
+  const maxH = Math.floor((limits.max_height || 1344) / step) * step;
+  const maxPixels = limits.max_pixels || maxW * maxH;
+  const maxRatio = limits.max_ratio || 2.5;
 
-  // Target portrait 9:16 dimensions within model limits (e.g. 512x896 or 480x832)
-  let width = snapDown(Math.min(576, maxW), step, minW, maxW);
-  let height = snapDown(Math.round((width * 16) / 9), step, minH, maxH);
+  const safeW = Math.max(128, targetWidth);
+  const safeH = Math.max(128, targetHeight);
+  const targetRatio = safeW / safeH;
 
-  // Enforce max_ratio if provided
-  if (limits.max_ratio && height / Math.max(1, width) > limits.max_ratio) {
-    height = snapDown(width * limits.max_ratio, step, minH, maxH);
+  // Search grid of valid (w, h) multiples of `step` to pick closest aspect ratio with crisp high detail
+  let bestW = defaults.width || minW;
+  let bestH = defaults.height || minH;
+  let bestScore = -Infinity;
+
+  for (let w = minW; w <= maxW; w += step) {
+    for (let h = minH; h <= maxH; h += step) {
+      if (w * h > maxPixels) continue;
+      const ratio = w / h;
+      if (Math.max(ratio, 1 / ratio) > maxRatio + 0.001) continue;
+
+      const ratioError = Math.abs(Math.log(ratio / targetRatio));
+      // Prefer near-exact orientation & aspect ratio match, then higher pixel budget (close to requested or optimal)
+      const areaScore = (w * h) / maxPixels;
+      const distancePenalty = Math.abs(w - safeW) / Math.max(safeW, maxW) * 0.08;
+      const candidateScore = -ratioError * 10 + areaScore * 0.45 - distancePenalty;
+      if (candidateScore > bestScore) {
+        bestScore = candidateScore;
+        bestW = w;
+        bestH = h;
+      }
+    }
   }
 
-  // Enforce max_pixels if provided
-  if (limits.max_pixels && width * height > limits.max_pixels) {
-    const scale = Math.sqrt(limits.max_pixels / (width * height));
-    width = snapDown(width * scale, step, minW, maxW);
-    height = snapDown(height * scale, step, minH, maxH);
-  }
-
-  // Fall back to model defaults if computed resolution collapsed awkwardly
-  if (width < minW || height < minH) {
-    width = defaults.width || minW;
-    height = defaults.height || minH;
-  }
+  const width = snapToStep(bestW, step, minW, maxW);
+  const height = snapToStep(bestH, step, minH, maxH);
 
   const minFps = limits.min_fps || 8;
   const maxFps = limits.max_fps || 30;
@@ -213,14 +253,17 @@ export function buildPortraitVideoParams(model: DeapiModelSpec, requestedDuratio
 
   const minFrames = limits.min_frames || 25;
   const maxFrames = limits.max_frames || 161;
-  const targetFrames = Math.round(Math.min(8, Math.max(3, requestedDurationSec)) * fps);
-  const frames = Math.max(minFrames, Math.min(maxFrames, defaults.frames || targetFrames));
+  const targetFrames = Math.round(Math.min(10, Math.max(2, requestedDurationSec)) * fps);
+  const frames = Math.max(minFrames, Math.min(maxFrames, targetFrames || defaults.frames || minFrames));
 
-  const seed = Math.floor(Math.random() * 2_000_000_000) + 1;
+  const seed =
+    typeof options?.seed === 'number' && Number.isFinite(options.seed) && options.seed > 0
+      ? Math.round(options.seed)
+      : Math.floor(Math.random() * 2_000_000_000) + 1;
 
   const extra: Record<string, unknown> = {};
-  if (features.supports_steps !== false && typeof (defaults.steps ?? limits.max_steps) === 'number') {
-    const s = defaults.steps ?? Math.min(20, limits.max_steps || 8);
+  if (features.supports_steps !== false && typeof (options?.steps ?? defaults.steps ?? limits.max_steps) === 'number') {
+    const s = options?.steps ?? defaults.steps ?? Math.min(20, limits.max_steps || 8);
     extra.steps = Math.max(limits.min_steps || 1, Math.min(limits.max_steps || 30, s));
   }
   if (features.supports_guidance === true && typeof defaults.guidance === 'number') {
@@ -235,6 +278,11 @@ export async function submitDeapiTextToVideo(params: {
   prompt: string;
   negativePrompt?: string;
   durationSec: number;
+  width?: number;
+  height?: number;
+  modelSlug?: string;
+  steps?: number;
+  seed?: number;
   webhookUrl?: string;
 }): Promise<{
   requestId: string;
@@ -244,8 +292,11 @@ export async function submitDeapiTextToVideo(params: {
   fps: number;
   frames: number;
 }> {
-  const model = await selectDeapiVideoModel(params.apiKey, 'txt2video');
-  const v = buildPortraitVideoParams(model, params.durationSec);
+  const model = await selectDeapiVideoModel(params.apiKey, 'txt2video', params.modelSlug);
+  const v = buildVideoParams(model, params.durationSec, params.width, params.height, {
+    steps: params.steps,
+    seed: params.seed,
+  });
   const features = model.info?.features || {};
 
   const body: Record<string, unknown> = {
@@ -327,7 +378,13 @@ export async function submitDeapiImageToVideo(params: {
   apiKey: string;
   imageUrl: string;
   prompt: string;
+  negativePrompt?: string;
   durationSec: number;
+  width?: number;
+  height?: number;
+  modelSlug?: string;
+  steps?: number;
+  seed?: number;
   webhookUrl?: string;
 }): Promise<{
   requestId: string;
@@ -337,8 +394,11 @@ export async function submitDeapiImageToVideo(params: {
   fps: number;
   frames: number;
 }> {
-  const model = await selectDeapiVideoModel(params.apiKey, 'img2video');
-  const v = buildPortraitVideoParams(model, params.durationSec);
+  const model = await selectDeapiVideoModel(params.apiKey, 'img2video', params.modelSlug);
+  const v = buildVideoParams(model, params.durationSec, params.width, params.height, {
+    steps: params.steps,
+    seed: params.seed,
+  });
   const { blob, filename } = await loadMediaBlob(params.imageUrl);
 
   const form = new FormData();
@@ -352,6 +412,9 @@ export async function submitDeapiImageToVideo(params: {
   form.append('seed', String(v.seed));
   for (const [k, val] of Object.entries(v.extra)) {
     form.append(k, String(val));
+  }
+  if (params.negativePrompt && model.info?.features?.supports_negative_prompt !== false) {
+    form.append('negative_prompt', params.negativePrompt);
   }
   if (params.webhookUrl && params.webhookUrl.startsWith('https://')) {
     form.append('webhook_url', params.webhookUrl);

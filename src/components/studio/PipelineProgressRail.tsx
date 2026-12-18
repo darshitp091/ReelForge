@@ -23,7 +23,7 @@ export function PipelineProgressRail({
   return (
     <div
       aria-label="Pipeline progress"
-      className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 space-y-4"
+      className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 space-y-4"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="text-xs font-semibold text-[#FAFAFA]">
@@ -47,19 +47,19 @@ export function PipelineProgressRail({
                 failedHere
                   ? 'border-[#EF4444]/50 bg-[#EF4444]/10'
                   : completed
-                    ? 'border-[#22C55E]/40 bg-[#22C55E]/10'
+                    ? 'border-[#10B981]/40 bg-[#10B981]/10'
                     : current
-                      ? 'border-[#D4FF38]/60 bg-[#121216]'
-                      : 'border-white/[0.08] bg-[#050505]'
+                      ? 'border-[#6366F1]/60 bg-[#17171E]'
+                      : 'border-white/[0.08] bg-[#09090B]'
               )}
             >
               <div className="flex items-center gap-2 text-xs font-semibold">
                 {failedHere ? (
                   <AlertCircle className="h-3.5 w-3.5 text-[#EF4444] shrink-0" />
                 ) : completed ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#22C55E] shrink-0" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
                 ) : current ? (
-                  <Loader2 className="h-3.5 w-3.5 text-[#D4FF38] animate-spin shrink-0" />
+                  <Loader2 className="h-3.5 w-3.5 text-[#818CF8] animate-spin shrink-0" />
                 ) : (
                   <Circle className="h-3.5 w-3.5 text-[#71717A] shrink-0" />
                 )}

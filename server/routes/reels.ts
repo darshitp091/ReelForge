@@ -20,6 +20,7 @@ import {
   verifySameOriginMutation,
 } from '../lib/auth';
 import { getSupabaseServiceClient, isSupabaseConfigured } from '../lib/supabase';
+import { getDeapiApiKey, listDeapiVideoModels } from '../lib/deapi';
 import { planReelStoryboard, runReelGenerationPipeline } from '../lib/pipeline';
 import type { InputType, Json2VideoMovieDefinition, ReelsRow } from '../types';
 
@@ -51,6 +52,51 @@ function validateCustomMovieDefinition(raw: unknown): Json2VideoMovieDefinition 
   }
   return candidate;
 }
+
+function parseTargetDimensions(body: {
+  width?: unknown;
+  height?: unknown;
+  aspect_ratio?: unknown;
+}) {
+  const ratioPresets: Record<string, { w: number; h: number }> = {
+    '9:16': { w: 1080, h: 1920 },
+    '16:9': { w: 1920, h: 1080 },
+    '1:1': { w: 1080, h: 1080 },
+    '4:5': { w: 1080, h: 1350 },
+    '4:3': { w: 1440, h: 1080 },
+    '3:4': { w: 1080, h: 1440 },
+  };
+  const ratioStr = typeof body?.aspect_ratio === 'string' ? body.aspect_ratio.trim() : '';
+  const preset = ratioPresets[ratioStr];
+  const rawW = Number(body?.width);
+  const rawH = Number(body?.height);
+  const width =
+    Number.isFinite(rawW) && rawW >= 256 && rawW <= 3840
+      ? Math.round(rawW)
+      : preset?.w || 1080;
+  const height =
+    Number.isFinite(rawH) && rawH >= 256 && rawH <= 3840
+      ? Math.round(rawH)
+      : preset?.h || 1920;
+  const aspectRatio = ratioStr || `${width}:${height}`;
+  return { width, height, aspectRatio };
+}
+
+// GET /api/reels/models — list active deAPI video generation models & limits
+reelsRouter.get('/models', async (_req, res) => {
+  const models = await listDeapiVideoModels(getDeapiApiKey());
+  res.json({
+    models: models.map((m) => ({
+      slug: m.slug,
+      name: m.name,
+      inference_types: m.inference_types,
+      status: m.status,
+      limits: m.info?.limits || {},
+      defaults: m.info?.defaults || {},
+      features: m.info?.features || {},
+    })),
+  });
+});
 
 // POST /api/reels/upload — returns signed Supabase Storage upload URL (or local preview URL)
 reelsRouter.post('/upload', async (req, res) => {
@@ -122,6 +168,10 @@ reelsRouter.post('/plan', async (req, res) => {
     tone?: string;
     source_media_url?: string;
     media_urls?: string[];
+    width?: number;
+    height?: number;
+    aspect_ratio?: string;
+    model?: string;
   };
 
   const prompt = typeof body?.prompt === 'string' ? body.prompt.trim() : '';
@@ -137,6 +187,8 @@ reelsRouter.post('/plan', async (req, res) => {
     (typeof body?.title === 'string' && body.title.trim().slice(0, 120)) ||
     prompt.split(' ').slice(0, 5).join(' ');
   const tone = (typeof body?.tone === 'string' && body.tone.trim()) || 'Editorial Precision';
+  const dims = parseTargetDimensions(body);
+  const model = typeof body?.model === 'string' && body.model.trim() ? body.model.trim() : undefined;
 
   const rawUrls = [
     ...(Array.isArray(body?.media_urls) ? body.media_urls : []),
@@ -166,6 +218,10 @@ reelsRouter.post('/plan', async (req, res) => {
       tone,
       mediaUrls: rawUrls,
       appUrl,
+      width: dims.width,
+      height: dims.height,
+      aspectRatio: dims.aspectRatio,
+      model,
     });
     res.json(planned);
   } catch (err) {
@@ -225,7 +281,19 @@ reelsRouter.post('/', async (req, res) => {
     source_media_urls?: string[];
     custom_movie_definition?: unknown;
     category?: string;
+    width?: number;
+    height?: number;
+    aspect_ratio?: string;
+    model?: string;
+    negative_prompt?: string;
   };
+
+  const dims = parseTargetDimensions(body);
+  const preferredModel = typeof body?.model === 'string' && body.model.trim() ? body.model.trim() : undefined;
+  const negativePrompt =
+    typeof body?.negative_prompt === 'string' && body.negative_prompt.trim()
+      ? body.negative_prompt.trim().slice(0, 500)
+      : undefined;
 
   const inputType: InputType =
     body?.input_type === 'image' || body?.input_type === 'video' ? body.input_type : 'text';
@@ -307,9 +375,11 @@ reelsRouter.post('/', async (req, res) => {
     live: false,
     script: '',
     movie_definition: customMovieDefinition || {
-      resolution: 'instagram-story',
-      width: 1080,
-      height: 1920,
+      resolution: dims.width === 1080 && dims.height === 1920 ? '1080x1920' : `${dims.width}x${dims.height}`,
+      width: dims.width,
+      height: dims.height,
+      aspect_ratio: dims.aspectRatio,
+      ...(preferredModel ? { model: preferredModel } : {}),
       quality: 'high',
       fps: 60,
       scenes: [],
@@ -340,6 +410,11 @@ reelsRouter.post('/', async (req, res) => {
     void runReelGenerationPipeline(created, appUrl, {
       mediaUrls,
       customMovieDefinition,
+      width: dims.width,
+      height: dims.height,
+      aspectRatio: dims.aspectRatio,
+      model: preferredModel,
+      negativePrompt,
     });
 
     res.status(201).json({ reel: created, trial_capped_15s: !user });

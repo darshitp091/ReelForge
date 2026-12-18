@@ -13,10 +13,10 @@ export function BlogIndexPage() {
   }, []);
 
   return (
-    <div className="bg-[#050505] pb-24">
+    <div className="bg-[#09090B] pb-24">
       <section className="border-b border-white/[0.08] py-20">
         <div className="mx-auto max-w-[1040px] px-5 sm:px-8 space-y-4">
-          <p className="font-mono text-xs text-[#D4FF38]">Engineering & Craft Journal</p>
+          <p className="font-mono text-xs text-[#818CF8]">Engineering & Craft Journal</p>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-5xl">
             Notes on deterministic video.
           </h1>
@@ -28,7 +28,7 @@ export function BlogIndexPage() {
           <Link
             key={post.slug}
             to={`/blog/${post.slug}`}
-            className="block rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-7 hover:border-white/25 transition-colors space-y-3"
+            className="block rounded-xl border border-white/[0.08] bg-[#101015] p-7 hover:border-[#6366F1]/50 transition-colors space-y-3"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
               <span>{post.category}</span>
@@ -59,7 +59,7 @@ export function BlogPostPage() {
     return (
       <div className="mx-auto max-w-[760px] px-5 py-24 text-center space-y-4">
         <h1 className="font-display text-3xl font-bold text-[#FAFAFA]">Article not found</h1>
-        <Link to="/blog" className="text-sm text-[#D4FF38] hover:underline">
+        <Link to="/blog" className="text-sm text-[#818CF8] hover:underline">
           ← Back to Journal
         </Link>
       </div>
@@ -67,7 +67,7 @@ export function BlogPostPage() {
   }
 
   return (
-    <article className="bg-[#050505] py-16 lg:py-24">
+    <article className="bg-[#09090B] py-16 lg:py-24">
       <div className="mx-auto max-w-[760px] px-5 sm:px-8 space-y-8">
         <Link
           to="/blog"

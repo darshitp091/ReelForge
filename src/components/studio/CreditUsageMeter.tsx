@@ -9,10 +9,10 @@ export function CreditUsageMeter({ usage }: { usage: CreditUsage }) {
   const remainingPct = Math.max(0, 100 - spentPct);
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 sm:p-7 space-y-6">
+    <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-6 sm:p-7 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <p className="font-mono text-xs text-[#D4FF38]">Render Credit Pool · {usage.plan_name}</p>
+          <p className="font-mono text-xs text-[#818CF8]">Render Credit Pool · {usage.plan_name}</p>
           <h2 className="font-display text-3xl font-extrabold tabular-nums text-[#FAFAFA]">
             {usage.credits_remaining} credits remaining
           </h2>
@@ -38,7 +38,7 @@ export function CreditUsageMeter({ usage }: { usage: CreditUsage }) {
           className="h-3.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
         >
           <div
-            className="h-full rounded-full bg-[#D4FF38] transition-all duration-300"
+            className="h-full rounded-full bg-[#6366F1] transition-all duration-300"
             style={{ width: `${remainingPct}%` }}
           />
         </div>

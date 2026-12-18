@@ -24,7 +24,13 @@ export async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
     headers,
   });
 
+  const contentType = res.headers.get('content-type') || '';
   if (!res.ok) {
+    if (res.status === 404 && contentType.includes('text/html')) {
+      throw new Error(
+        'Backend API returned 404 HTML (static preview without server). Refresh the live preview or re-publish the app.'
+      );
+    }
     const errBody = (await res.json().catch(() => ({}))) as { error?: string };
     throw new Error(errBody.error || `Request failed (${res.status})`);
   }
@@ -67,9 +73,24 @@ export async function signInSession(email: string, name?: string) {
   );
 }
 
+function inferAspectRatio(width?: number, height?: number): string {
+  if (!width || !height) return '9:16';
+  const r = width / height;
+  if (Math.abs(r - 9 / 16) < 0.04) return '9:16';
+  if (Math.abs(r - 16 / 9) < 0.04) return '16:9';
+  if (Math.abs(r - 1) < 0.04) return '1:1';
+  if (Math.abs(r - 4 / 5) < 0.04) return '4:5';
+  if (Math.abs(r - 4 / 3) < 0.04) return '4:3';
+  if (Math.abs(r - 3 / 4) < 0.04) return '3:4';
+  return `${width}:${height}`;
+}
+
 function normalizeServerReel(row: Record<string, unknown>): Reel {
   const rawMovie = (row.movie_definition || HERO_MOVIE_DEFINITION) as MovieDefinition;
   const stage = (row.stage as PipelineStage) || 'script';
+  const width = typeof rawMovie.width === 'number' ? rawMovie.width : 1080;
+  const height = typeof rawMovie.height === 'number' ? rawMovie.height : 1920;
+  const aspectRatio = rawMovie.aspect_ratio || inferAspectRatio(width, height);
   return {
     id: String(row.id),
     title: String(row.title || 'Untitled Reel'),
@@ -78,7 +99,11 @@ function normalizeServerReel(row: Record<string, unknown>): Reel {
     stage,
     script: String(row.script || ''),
     movie_definition: {
-      resolution: '1080x1920',
+      resolution: rawMovie.resolution || `${width}x${height}`,
+      width,
+      height,
+      aspect_ratio: aspectRatio,
+      ...(rawMovie.model ? { model: rawMovie.model } : {}),
       fps: rawMovie.fps || 60,
       quality: rawMovie.quality === 'draft' ? 'draft' : 'high',
       audio_track: rawMovie.audio_track,
@@ -88,7 +113,7 @@ function normalizeServerReel(row: Record<string, unknown>): Reel {
     render_url: (row.render_url as string | null) ?? null,
     thumbnail_url: String(row.thumbnail_url || REELS_FIXTURES[0].thumbnail_url),
     duration_sec: Number(row.duration_sec || 15),
-    aspect_ratio: '9:16',
+    aspect_ratio: aspectRatio,
     is_public: Boolean(row.is_public),
     category: String(row.category || 'Custom'),
     views: Number(row.views || 0),
@@ -96,8 +121,70 @@ function normalizeServerReel(row: Record<string, unknown>): Reel {
     created_at: String(row.created_at || new Date().toISOString()),
     prompt: String(row.prompt || ''),
     tone: String(row.tone || 'Editorial Precision'),
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
   };
+}
+
+export interface VideoModelSpec {
+  slug: string;
+  name: string;
+  inference_types: string[];
+  status?: string;
+  limits: {
+    min_width?: number;
+    max_width?: number;
+    min_height?: number;
+    max_height?: number;
+    dimension_multiple?: number;
+    resolution_step?: number;
+    min_frames?: number;
+    max_frames?: number;
+    min_fps?: number;
+    max_fps?: number;
+    min_steps?: number;
+    max_steps?: number;
+    max_pixels?: number;
+    max_ratio?: number;
+  };
+  defaults: {
+    width?: number;
+    height?: number;
+    frames?: number;
+    fps?: number;
+    steps?: number;
+  };
+}
+
+const FALLBACK_MODELS: VideoModelSpec[] = [
+  {
+    slug: 'Ltx2_5_22B_Dist_INT8',
+    name: 'LTX-2.5 22B Distilled INT8',
+    inference_types: ['txt2video', 'img2video'],
+    status: 'standard_model',
+    limits: {
+      min_width: 512,
+      max_width: 1344,
+      min_height: 512,
+      max_height: 1344,
+      dimension_multiple: 64,
+      min_frames: 49,
+      max_frames: 241,
+      min_fps: 24,
+      max_fps: 24,
+      max_pixels: 1032192,
+      max_ratio: 2,
+    },
+    defaults: { width: 576, height: 1024, frames: 97, fps: 24, steps: 8 },
+  },
+];
+
+export async function getVideoModels(): Promise<VideoModelSpec[]> {
+  try {
+    const data = await apiFetch<{ models: VideoModelSpec[] }>('/api/reels/models');
+    return Array.isArray(data.models) && data.models.length > 0 ? data.models : FALLBACK_MODELS;
+  } catch {
+    return FALLBACK_MODELS;
+  }
 }
 
 export async function getReels(filters?: {
@@ -176,6 +263,11 @@ export async function planReelStoryboard(payload: {
   tone: string;
   media_urls?: string[];
   source_media_url?: string;
+  width?: number;
+  height?: number;
+  aspect_ratio?: string;
+  model?: string;
+  negative_prompt?: string;
 }): Promise<{
   script: string;
   storyboard: StoryboardBeat[];
@@ -199,6 +291,11 @@ export async function createReelFromPrompt(payload: {
   source_media_urls?: string[];
   custom_movie_definition?: MovieDefinition;
   anonymousTrial?: boolean;
+  width?: number;
+  height?: number;
+  aspect_ratio?: string;
+  model?: string;
+  negative_prompt?: string;
 }): Promise<Reel> {
   if (!payload.anonymousTrial) {
     await ensureStudioSession();
@@ -215,6 +312,11 @@ export async function createReelFromPrompt(payload: {
       source_media_url: payload.thumbnail_url,
       source_media_urls: payload.source_media_urls,
       custom_movie_definition: payload.custom_movie_definition,
+      width: payload.width,
+      height: payload.height,
+      aspect_ratio: payload.aspect_ratio,
+      model: payload.model,
+      negative_prompt: payload.negative_prompt,
     }),
   });
 
@@ -315,7 +417,7 @@ export async function getGalleryItems(category?: string): Promise<GalleryItem[]>
       render_url: (row.render_url as string | null) ?? null,
       movie_definition: row.movie_definition as MovieDefinition,
       script: String(row.script || ''),
-      accent_hex: '#D4FF38',
+      accent_hex: '#818CF8',
       created_at: String(row.created_at),
     }));
   } catch {
@@ -344,7 +446,7 @@ export async function getGalleryItemById(id: string): Promise<GalleryItem | unde
       render_url: (row.render_url as string | null) ?? null,
       movie_definition: row.movie_definition as MovieDefinition,
       script: String(row.script || ''),
-      accent_hex: '#D4FF38',
+      accent_hex: '#818CF8',
       created_at: String(row.created_at),
     };
   } catch {

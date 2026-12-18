@@ -42,7 +42,7 @@ export function ReelsChart({
       {
         label: 'Reels Rendered',
         data: values,
-        backgroundColor: '#D4FF38',
+        backgroundColor: '#6366F1',
         borderRadius: 6,
         barThickness: 22,
       },
@@ -68,7 +68,7 @@ export function ReelsChart({
   };
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 space-y-4">
+    <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-base font-bold text-[#FAFAFA]">Reels Over Time</h3>
         <span className="font-mono text-xs text-[#A1A1AA]">Weekly output</span>
@@ -92,8 +92,8 @@ export function ContentTypesChart({
     datasets: [
       {
         data: values,
-        backgroundColor: ['#D4FF38', '#FAFAFA', '#52525B'],
-        borderColor: '#0B0B0D',
+        backgroundColor: ['#6366F1', '#818CF8', '#52525B'],
+        borderColor: '#101015',
         borderWidth: 3,
       },
     ],
@@ -117,7 +117,7 @@ export function ContentTypesChart({
   };
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 space-y-4">
+    <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-base font-bold text-[#FAFAFA]">Input Mix</h3>
         <span className="font-mono text-xs text-[#A1A1AA]">% share</span>
@@ -142,8 +142,8 @@ export function ViewsChart({
       {
         label: 'Cumulative Views',
         data: values,
-        borderColor: '#D4FF38',
-        backgroundColor: 'rgba(212, 255, 56, 0.12)',
+        borderColor: '#6366F1',
+        backgroundColor: 'rgba(99, 102, 241, 0.14)',
         fill: true,
         tension: 0.35,
         pointRadius: 3,
@@ -175,10 +175,10 @@ export function ViewsChart({
   };
 
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 space-y-4">
+    <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-base font-bold text-[#FAFAFA]">Reach & Views</h3>
-        <span className="font-mono text-xs text-[#22C55E]">+33.4% vs prior period</span>
+        <span className="font-mono text-xs text-[#10B981]">+33.4% vs prior period</span>
       </div>
       <div className="h-56">
         <Line data={data} options={options} />

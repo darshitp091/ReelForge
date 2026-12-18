@@ -24,16 +24,16 @@ const FAQS = [
 
 export function HowItWorksPage() {
   return (
-    <div className="bg-[#050505]">
+    <div className="bg-[#09090B]">
       <section className="border-b border-white/[0.08] py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-6">
-          <p className="font-mono text-xs text-[#D4FF38]">Architecture</p>
+          <p className="font-mono text-xs text-[#818CF8]">Architecture</p>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl max-w-4xl [text-wrap:balance]">
-            No AI video model guesses the frames.
+            Prompt-driven AI synthesis meets deterministic compositing.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
-            We write a precise JSON description of your video and a deterministic cloud renderer
-            executes it exactly—frame by frame, pixel by pixel.
+            Generate real motion video via deAPI models at any aspect ratio, or edit the compiled
+            JSON movie definition frame by frame.
           </p>
         </div>
       </section>
@@ -44,9 +44,9 @@ export function HowItWorksPage() {
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8 space-y-10">
           <div className="space-y-2">
-            <p className="font-mono text-xs text-[#D4FF38]">Technical FAQ</p>
+            <p className="font-mono text-xs text-[#818CF8]">Technical FAQ</p>
             <h2 className="font-display text-3xl font-bold text-[#FAFAFA]">
-              How deterministic rendering works
+              How generation & compositing work
             </h2>
           </div>
 
@@ -55,10 +55,10 @@ export function HowItWorksPage() {
               <Accordion.Item
                 key={item.q}
                 value={`faq-${idx}`}
-                className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] overflow-hidden"
+                className="rounded-xl border border-white/[0.08] bg-[#101015] overflow-hidden"
               >
                 <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-bold text-[#FAFAFA] hover:bg-[#121216] transition-colors cursor-pointer">
+                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-bold text-[#FAFAFA] hover:bg-[#17171E] transition-colors cursor-pointer">
                     <span>{item.q}</span>
                     <ChevronDown className="h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform duration-200 group-data-[state=open]:rotate-180" />
                   </Accordion.Trigger>

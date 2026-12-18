@@ -6,10 +6,10 @@ export function TestimonialMarquee({ testimonials }: { testimonials: Testimonial
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="marquee-container overflow-hidden border-b border-white/[0.08] bg-[#050505] py-20 lg:py-24"
+      className="marquee-container overflow-hidden border-b border-white/[0.08] bg-[#09090B] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 mb-10">
-        <p className="font-mono text-xs text-[#D4FF38] mb-2">Production Teams</p>
+        <p className="font-mono text-xs text-[#818CF8] mb-2">Production Teams</p>
         <h2
           id="testimonials-heading"
           className="font-display text-3xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-4xl [text-wrap:balance]"
@@ -22,10 +22,10 @@ export function TestimonialMarquee({ testimonials }: { testimonials: Testimonial
         {doubled.map((item, idx) => (
           <article
             key={`${item.id}-${idx}`}
-            className="w-[340px] sm:w-[400px] shrink-0 rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 flex flex-col justify-between gap-6"
+            className="w-[340px] sm:w-[400px] shrink-0 rounded-xl border border-white/[0.08] bg-[#101015] p-6 flex flex-col justify-between gap-6"
           >
             <div className="space-y-4">
-              <p className="font-mono text-xs text-[#22C55E] tabular-nums">{item.metric_label}</p>
+              <p className="font-mono text-xs text-[#10B981] tabular-nums">{item.metric_label}</p>
               <blockquote className="text-sm leading-relaxed text-[#FAFAFA]">
                 “{item.quote}”
               </blockquote>
@@ -40,7 +40,7 @@ export function TestimonialMarquee({ testimonials }: { testimonials: Testimonial
                   className="h-9 w-9 rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#121216] font-display text-xs font-bold text-[#FAFAFA]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#17171E] font-display text-xs font-bold text-[#FAFAFA]">
                   {item.name
                     .split(' ')
                     .map((n) => n[0])

@@ -28,6 +28,22 @@ export function ReelVideoCanvas({
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const videoCacheRef = useRef<Map<string, HTMLVideoElement>>(new Map());
 
+  const targetW = movie.width || 1080;
+  const targetH = movie.height || 1920;
+  const { canvasW, canvasH } = useMemo(() => {
+    const maxDim = 768;
+    if (targetW >= targetH) {
+      return {
+        canvasW: maxDim,
+        canvasH: Math.max(288, Math.round((maxDim * targetH) / Math.max(1, targetW))),
+      };
+    }
+    return {
+      canvasW: Math.max(288, Math.round((maxDim * targetW) / Math.max(1, targetH))),
+      canvasH: maxDim,
+    };
+  }, [targetW, targetH]);
+
   const totalDuration = useMemo(() => {
     const sum = movie.scenes.reduce((acc, s) => acc + (s.duration || 4), 0);
     return Math.max(1, sum);
@@ -126,7 +142,7 @@ export function ReelVideoCanvas({
     }
 
     // Background fill
-    ctx.fillStyle = activeScene?.background_color || activeScene?.['background-color'] || '#050505';
+    ctx.fillStyle = activeScene?.background_color || activeScene?.['background-color'] || '#09090B';
     ctx.fillRect(0, 0, w, h);
 
     if (!activeScene) return;
@@ -182,10 +198,9 @@ export function ReelVideoCanvas({
           ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
           ctx.restore();
         } else {
-          // Deterministic gradient backdrop fallback
           const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, '#0B0B0D');
-          grad.addColorStop(1, '#121216');
+          grad.addColorStop(0, '#101015');
+          grad.addColorStop(1, '#17171E');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
         }
@@ -193,23 +208,23 @@ export function ReelVideoCanvas({
     }
 
     // Measured editorial contrast scrim
-    const scrim = ctx.createLinearGradient(0, h * 0.45, 0, h);
-    scrim.addColorStop(0, 'rgba(5, 5, 5, 0.05)');
-    scrim.addColorStop(0.55, 'rgba(5, 5, 5, 0.55)');
-    scrim.addColorStop(1, 'rgba(5, 5, 5, 0.92)');
+    const scrim = ctx.createLinearGradient(0, h * 0.4, 0, h);
+    scrim.addColorStop(0, 'rgba(9, 9, 11, 0.06)');
+    scrim.addColorStop(0.55, 'rgba(9, 9, 11, 0.52)');
+    scrim.addColorStop(1, 'rgba(9, 9, 11, 0.9)');
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 0, w, h);
 
     // Top subtle frame counter rule
     ctx.fillStyle = 'rgba(250, 250, 250, 0.72)';
-    ctx.font = '500 13px "JetBrains Mono", monospace';
+    ctx.font = '500 12px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
-    ctx.fillText(`SCENE 0${sceneIndex + 1} / 0${movie.scenes.length}`, 28, 38);
+    ctx.fillText(`SCENE 0${sceneIndex + 1} / 0${movie.scenes.length}`, 22, 32);
 
     ctx.textAlign = 'right';
-    ctx.fillText(`${movie.fps || 60} FPS`, w - 28, 38);
+    ctx.fillText(`${targetW}×${targetH} · ${movie.fps || 60} FPS`, w - 22, 32);
 
-    // Render deterministic text elements from JSON
+    // Render deterministic text elements from JSON scaled against targetW × targetH
     for (const el of activeScene.elements) {
       if (el.type === 'text' && el.text) {
         const elStart = el.start ?? 0;
@@ -220,11 +235,12 @@ export function ReelVideoCanvas({
 
         ctx.save();
         ctx.globalAlpha = eased;
-        const scaleX = w / 1080;
-        const scaleY = h / 1920;
-        const px = (el.position?.x ?? 540) * scaleX;
-        const py = (el.position?.y ?? 1400) * scaleY + (1 - eased) * 14;
-        const fontSize = Math.round((el.fontSize ?? 64) * scaleX * 1.15);
+        const scaleX = w / targetW;
+        const scaleY = h / targetH;
+        const uniformScale = Math.min(scaleX, scaleY);
+        const px = (el.position?.x ?? targetW / 2) * scaleX;
+        const py = (el.position?.y ?? targetH * 0.72) * scaleY + (1 - eased) * 14;
+        const fontSize = Math.round((el.fontSize ?? 64) * uniformScale * 1.12);
 
         ctx.fillStyle = el.color || '#FAFAFA';
         ctx.textAlign = 'center';
@@ -243,22 +259,22 @@ export function ReelVideoCanvas({
     const pct = currentTime / totalDuration;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.fillRect(0, h - 3, w, 3);
-    ctx.fillStyle = '#D4FF38';
+    ctx.fillStyle = '#818CF8';
     ctx.fillRect(0, h - 3, w * pct, 3);
-  }, [movie, currentTime, totalDuration, fallbackImage, playing]);
+  }, [movie, currentTime, totalDuration, fallbackImage, playing, targetW, targetH]);
 
   return (
-    <div className={cn('relative overflow-hidden rounded-xl bg-[#050505]', className)}>
+    <div className={cn('relative overflow-hidden rounded-xl bg-[#09090B]', className)}>
       <canvas
         ref={canvasRef}
-        width={432}
-        height={768}
+        width={canvasW}
+        height={canvasH}
         className="h-full w-full object-cover block"
         aria-label="Deterministic reel video preview"
       />
 
       {showControls && (
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#050505]/95 via-[#050505]/65 to-transparent px-3.5 py-3">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/65 to-transparent px-3.5 py-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -289,7 +305,7 @@ export function ReelVideoCanvas({
               setPlaying(false);
               setCurrentTime(parseFloat(e.target.value));
             }}
-            className="h-1 flex-1 accent-[#D4FF38] cursor-pointer"
+            className="h-1 flex-1 accent-[#6366F1] cursor-pointer"
           />
 
           <span className="font-mono text-[11px] tabular-nums text-[#A1A1AA] whitespace-nowrap">

@@ -49,7 +49,7 @@ export function StudioAnalyticsPage() {
             aria-label="Date range"
             value={range}
             onChange={(e) => setRange(e.target.value as '7d' | '30d' | '90d')}
-            className="rounded-lg border border-white/[0.09] bg-[#0B0B0D] px-3 py-2 text-xs text-[#FAFAFA]"
+            className="rounded-lg border border-white/[0.08] bg-[#101015] px-3 py-2 text-xs text-[#FAFAFA]"
           >
             <option value="7d">Last 7 days</option>
             <option value="30d">Last 30 days</option>
@@ -60,7 +60,7 @@ export function StudioAnalyticsPage() {
             aria-label="Platform filter"
             value={platform}
             onChange={(e) => setPlatform(e.target.value)}
-            className="rounded-lg border border-white/[0.09] bg-[#0B0B0D] px-3 py-2 text-xs text-[#FAFAFA]"
+            className="rounded-lg border border-white/[0.08] bg-[#101015] px-3 py-2 text-xs text-[#FAFAFA]"
           >
             <option value="All">All Platforms</option>
             <option value="Instagram Reels">Instagram Reels</option>
@@ -71,7 +71,7 @@ export function StudioAnalyticsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#121216] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:border-white/25 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#17171E] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:border-[#6366F1]/50 transition-colors cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download CSV</span>
@@ -123,8 +123,8 @@ export function StudioAnalyticsPage() {
           />
         </div>
 
-        <div className="lg:col-span-8 rounded-xl border border-white/[0.09] bg-[#0B0B0D] overflow-hidden">
-          <div className="border-b border-white/[0.08] bg-[#121216] px-5 py-3.5">
+        <div className="lg:col-span-8 rounded-xl border border-white/[0.08] bg-[#101015] overflow-hidden">
+          <div className="border-b border-white/[0.08] bg-[#17171E] px-5 py-3.5">
             <h2 className="font-display text-base font-bold text-[#FAFAFA]">
               Top Performing Reels
             </h2>
@@ -149,7 +149,7 @@ export function StudioAnalyticsPage() {
                     <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#FAFAFA]">
                       {formatNumber(r.views)}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#22C55E]">
+                    <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#10B981]">
                       {r.completion_rate.toFixed(1)}%
                     </td>
                   </tr>

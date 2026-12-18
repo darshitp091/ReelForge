@@ -46,11 +46,11 @@ export function LiveCompositionPane({
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0B0B0D]',
+        'flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#101015]',
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/[0.09] bg-[#121216] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#17171E] px-4 py-2.5">
         <div className="flex items-center gap-3 min-w-0">
           <span className="font-mono text-xs text-[#FAFAFA] truncate">{title}</span>
           <span className="text-xs text-[#52525B] hidden sm:inline">·</span>
@@ -61,23 +61,23 @@ export function LiveCompositionPane({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.09] bg-[#0B0B0D] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#101015] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-[#22C55E]" />
+              <Check className="h-3.5 w-3.5 text-[#10B981]" />
               <span>Copied</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>Copy JSON</span>
+              <span>Copy</span>
             </>
           )}
         </button>
       </div>
 
-      <div className="text-xs leading-relaxed [&_.cm-editor]:!bg-[#0B0B0D] [&_.cm-gutters]:!bg-[#0B0B0D] [&_.cm-gutters]:!border-white/[0.06] [&_.cm-gutters]:!text-[#52525B] [&_.cm-scroller]:font-mono">
+      <div className="text-xs leading-relaxed [&_.cm-editor]:!bg-[#101015] [&_.cm-gutters]:!bg-[#101015] [&_.cm-gutters]:!border-white/[0.06] [&_.cm-gutters]:!text-[#52525B] [&_.cm-scroller]:font-mono">
         <CodeMirror
           value={formatted}
           height={height}

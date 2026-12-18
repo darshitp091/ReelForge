@@ -1,7 +1,7 @@
 const MARQUEE_ITEMS = [
   { name: 'Northlight Commerce', metric: '60 fps deterministic MP4' },
   { name: 'Atelier Nord', metric: '11.4s median compile' },
-  { name: 'Kinetix Audio', metric: '1080×1920 pixel lock' },
+  { name: 'Kinetix Audio', metric: 'Adaptive W×H pixel lock' },
   { name: 'Mercer Editorial', metric: 'Zero hallucinated frames' },
   { name: 'Studio Solis', metric: 'Schema-validated timelines' },
   { name: 'Vance Horology', metric: '81% 3-sec hold rate' },
@@ -13,7 +13,7 @@ export function MarqueeStrip() {
   return (
     <section
       aria-label="Production partners and render metrics"
-      className="marquee-container overflow-hidden border-y border-white/[0.09] bg-[#0B0B0D] py-5"
+      className="marquee-container overflow-hidden border-y border-white/[0.08] bg-[#101015] py-5"
     >
       <div className="animate-marquee items-center gap-12">
         {repeated.map((item, idx) => (

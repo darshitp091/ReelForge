@@ -1,9 +1,9 @@
 export function PrivacyPage() {
   return (
-    <div className="bg-[#050505] py-20">
+    <div className="bg-[#09090B] py-20">
       <div className="mx-auto max-w-[780px] px-5 sm:px-8 space-y-8">
         <div className="space-y-2 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs text-[#D4FF38]">Legal</p>
+          <p className="font-mono text-xs text-[#818CF8]">Legal</p>
           <h1 className="font-display text-4xl font-extrabold text-[#FAFAFA]">Privacy Policy</h1>
           <p className="text-xs text-[#71717A]">Effective December 16, 2026</p>
         </div>
@@ -26,10 +26,10 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <div className="bg-[#050505] py-20">
+    <div className="bg-[#09090B] py-20">
       <div className="mx-auto max-w-[780px] px-5 sm:px-8 space-y-8">
         <div className="space-y-2 border-b border-white/[0.08] pb-6">
-          <p className="font-mono text-xs text-[#D4FF38]">Legal</p>
+          <p className="font-mono text-xs text-[#818CF8]">Legal</p>
           <h1 className="font-display text-4xl font-extrabold text-[#FAFAFA]">Terms of Service</h1>
           <p className="text-xs text-[#71717A]">Effective December 16, 2026</p>
         </div>

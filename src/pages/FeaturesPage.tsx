@@ -16,8 +16,8 @@ const FEATURE_SECTIONS = [
     index: '02',
     title: 'Unified Text, Image & Video Ingestion',
     description:
-      'Start from a plain-English brief, drop macro stills from a product shoot, or pass raw B-roll clips. The compiler aligns pacing, safe-zone captions, and background transitions into a single 1080×1920 pipeline.',
-    codeSnippet: `"input_type": "video",\n"resolution": "1080x1920",\n"fps": 60,\n"audio_track": { "volume": 0.72, "fade_out": 1.2 }`,
+      'Start from a plain-English brief, drop macro stills from a product shoot, or pass raw B-roll clips. The compiler aligns pacing, safe-zone captions, and background transitions across 9:16, 16:9, 1:1, and custom resolutions.',
+    codeSnippet: `"input_type": "video",\n"aspect_ratio": "16:9",\n"width": 1920,\n"height": 1080,\n"fps": 60`,
     reel: REELS_FIXTURES[1],
   },
   {
@@ -32,15 +32,15 @@ const FEATURE_SECTIONS = [
 
 export function FeaturesPage() {
   return (
-    <div className="bg-[#050505] pb-24">
+    <div className="bg-[#09090B] pb-24">
       <section className="border-b border-white/[0.08] py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-6">
-          <p className="font-mono text-xs text-[#D4FF38]">Capabilities</p>
+          <p className="font-mono text-xs text-[#818CF8]">Capabilities</p>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl max-w-3xl [text-wrap:balance]">
             Engineered for teams who cannot afford random frames.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
-            Inspect how ReelForge pairs structured scene graphs with live deterministic compositing.
+            Inspect how ReelForge pairs deAPI video synthesis with structured scene graphs and live preview compositing.
           </p>
         </div>
       </section>
@@ -50,20 +50,20 @@ export function FeaturesPage() {
           <section key={sec.index} className="py-20 lg:py-24">
             <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
               <div className={`lg:col-span-7 space-y-6 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span className="font-mono text-xs text-[#D4FF38]">{sec.index}. Capability</span>
+                <span className="font-mono text-xs text-[#818CF8]">{sec.index}. Capability</span>
                 <h2 className="font-display text-3xl font-bold text-[#FAFAFA] sm:text-4xl [text-wrap:balance]">
                   {sec.title}
                 </h2>
                 <p className="text-base leading-relaxed text-[#A1A1AA] max-w-xl">
                   {sec.description}
                 </p>
-                <pre className="overflow-x-auto rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 font-mono text-xs leading-relaxed text-[#FAFAFA]">
+                <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#101015] p-5 font-mono text-xs leading-relaxed text-[#FAFAFA]">
                   <code>{sec.codeSnippet}</code>
                 </pre>
                 <div className="pt-2">
                   <Link
                     to="/studio/create"
-                    className="text-sm font-semibold text-[#FAFAFA] hover:text-[#D4FF38] transition-colors"
+                    className="text-sm font-semibold text-[#FAFAFA] hover:text-[#818CF8] transition-colors"
                   >
                     Try this workflow in Studio →
                   </Link>
@@ -71,7 +71,7 @@ export function FeaturesPage() {
               </div>
 
               <div className={`lg:col-span-5 flex justify-center ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <div className="w-[260px] sm:w-[290px] aspect-[9/16] rounded-[28px] border border-white/[0.12] bg-[#0B0B0D] p-2">
+                <div className="w-[260px] sm:w-[290px] aspect-[9/16] rounded-[28px] border border-white/[0.12] bg-[#101015] p-2">
                   <ReelVideoCanvas
                     movie={sec.reel.movie_definition}
                     fallbackImage={sec.reel.thumbnail_url}

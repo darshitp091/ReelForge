@@ -36,8 +36,12 @@ export interface MovieScene {
 }
 
 export interface MovieDefinition {
-  resolution: '1080x1920' | 'instagram-story';
-  fps: 60 | 30;
+  resolution: string;
+  width?: number;
+  height?: number;
+  aspect_ratio?: string;
+  model?: string;
+  fps: 60 | 30 | 24;
   quality: 'high' | 'draft';
   audio_track?: {
     src: string;
@@ -59,7 +63,7 @@ export interface Reel {
   render_url: string | null;
   thumbnail_url: string;
   duration_sec: number;
-  aspect_ratio: '9:16';
+  aspect_ratio: string;
   is_public: boolean;
   category: string;
   views: number;
@@ -113,6 +117,7 @@ export interface GalleryItem {
   category: string;
   input_type: InputType;
   duration_sec: number;
+  aspect_ratio?: string;
   views: number;
   remixes: number;
   thumbnail_url: string;
@@ -270,7 +275,7 @@ export const HERO_MOVIE_DEFINITION: MovieDefinition = {
           style: 'caption-mono',
           position: { x: 540, y: 950 },
           fontSize: 32,
-          color: '#D4FF38',
+          color: '#818CF8',
           start: 0.5,
           duration: 4.2,
         },
@@ -346,7 +351,7 @@ export const REELS_FIXTURES: Reel[] = [
           elements: [
             { type: 'image', src: GENERATED_IMAGES.stage, start: 0, duration: 5, animation: 'zoom-out' },
             { type: 'text', text: 'SWISS CHRONOGRAPHY', position: { x: 540, y: 880 }, fontSize: 70, color: '#FAFAFA', start: 0.2, duration: 4.5 },
-            { type: 'text', text: 'Available October 24', position: { x: 540, y: 975 }, fontSize: 32, color: '#D4FF38', start: 0.6, duration: 4.0 },
+            { type: 'text', text: 'Available October 24', position: { x: 540, y: 975 }, fontSize: 32, color: '#818CF8', start: 0.6, duration: 4.0 },
           ],
         },
       ],
@@ -363,7 +368,7 @@ export const REELS_FIXTURES: Reel[] = [
     created_at: '2026-12-16T14:20:00Z',
     prompt: 'Luxury macro chronograph reveal with sharp typographic specs and indigo rim accents.',
     tone: 'Editorial Precision',
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
   },
   {
     id: 'reel_02',
@@ -447,7 +452,7 @@ export const REELS_FIXTURES: Reel[] = [
           elements: [
             { type: 'image', src: GENERATED_IMAGES.stage, start: 0, duration: 5, animation: 'ken-burns-in' },
             { type: 'text', text: 'KRAFTWERK BERLIN', position: { x: 540, y: 840 }, fontSize: 74, color: '#FAFAFA', start: 0.2, duration: 4.5 },
-            { type: 'text', text: 'Nov 14 · Tickets live', position: { x: 540, y: 940 }, fontSize: 32, color: '#D4FF38', start: 0.6, duration: 4.0 },
+            { type: 'text', text: 'Nov 14 · Tickets live', position: { x: 540, y: 940 }, fontSize: 32, color: '#818CF8', start: 0.6, duration: 4.0 },
           ],
         },
       ],
@@ -464,7 +469,7 @@ export const REELS_FIXTURES: Reel[] = [
     created_at: '2026-12-16T21:28:00Z',
     prompt: 'Fast kinetic tour date teaser over volumetric lighting stage backdrop.',
     tone: 'High-Contrast Minimal',
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
   },
   {
     id: 'reel_05',
@@ -580,7 +585,7 @@ export const REELS_FIXTURES: Reel[] = [
     created_at: '2026-12-13T16:15:00Z',
     prompt: 'Photo lighting breakdown with crisp callout numbers.',
     tone: 'Studio Breakdown',
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
   },
   {
     id: 'reel_08',
@@ -741,7 +746,7 @@ export const TEMPLATES_FIXTURES: Template[] = [
     tone: 'Editorial Precision',
     preset_prompt: 'Sequence 3 macro stills with bold kinetic spec overlays and indigo accent rules.',
     scene_count: 4,
-    default_palette: ['#050505', '#D4FF38', '#FAFAFA'],
+    default_palette: ['#050505', '#818CF8', '#FAFAFA'],
     usage_count: 689,
   },
   {
@@ -753,7 +758,7 @@ export const TEMPLATES_FIXTURES: Template[] = [
     tone: 'Technical Brief',
     preset_prompt: 'Break down a technical workflow into 4 deterministic numbered scenes.',
     scene_count: 4,
-    default_palette: ['#0B0B0D', '#D4FF38', '#22C55E'],
+    default_palette: ['#0B0B0D', '#818CF8', '#22C55E'],
     usage_count: 294,
   },
   {
@@ -785,7 +790,7 @@ export const GALLERY_FIXTURES: GalleryItem[] = [
     render_url: '/renders/reel_01_calibre09.mp4',
     movie_definition: REELS_FIXTURES[0].movie_definition,
     script: REELS_FIXTURES[0].script,
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
     created_at: '2026-12-16T14:20:00Z',
   },
   {
@@ -836,7 +841,7 @@ export const GALLERY_FIXTURES: GalleryItem[] = [
     render_url: '/renders/reel_04_kraftwerk.mp4',
     movie_definition: REELS_FIXTURES[3].movie_definition,
     script: REELS_FIXTURES[3].script,
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
     created_at: '2026-12-14T22:45:00Z',
   },
   {
@@ -870,7 +875,7 @@ export const GALLERY_FIXTURES: GalleryItem[] = [
     render_url: '/renders/reel_07_portrait.mp4',
     movie_definition: REELS_FIXTURES[6].movie_definition,
     script: REELS_FIXTURES[6].script,
-    accent_hex: '#D4FF38',
+    accent_hex: '#818CF8',
     created_at: '2026-12-13T16:15:00Z',
   },
 ];

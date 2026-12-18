@@ -35,8 +35,8 @@ export function Navbar() {
       className={cn(
         'fixed inset-x-0 top-0 z-40 transition-colors duration-200',
         scrolled || mobileOpen
-          ? 'border-b border-white/[0.09] bg-[#050505]/92 backdrop-blur-md'
-          : 'border-b border-white/[0.05] bg-[#050505]/70 backdrop-blur-sm'
+          ? 'border-b border-white/[0.08] bg-[#09090B]/92 backdrop-blur-md'
+          : 'border-b border-white/[0.05] bg-[#09090B]/70 backdrop-blur-sm'
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-5 sm:px-8">
@@ -68,7 +68,7 @@ export function Navbar() {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#D4FF38]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#6366F1]"
                   />
                 )}
               </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((o) => !o)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="flex md:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/[0.09] bg-[#0B0B0D] text-[#FAFAFA] cursor-pointer"
+          className="flex md:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/[0.09] bg-[#101015] text-[#FAFAFA] cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -99,7 +99,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-white/[0.09] bg-[#050505] px-5 py-5 space-y-2"
+          className="md:hidden border-t border-white/[0.08] bg-[#09090B] px-5 py-5 space-y-2"
         >
           {NAV_LINKS.map((link) => (
             <Link
@@ -108,8 +108,8 @@ export function Navbar() {
               className={cn(
                 'block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                 pathname === link.to
-                  ? 'bg-[#121216] text-[#FAFAFA]'
-                  : 'text-[#A1A1AA] hover:bg-[#0B0B0D] hover:text-[#FAFAFA]'
+                  ? 'bg-[#17171E] text-[#FAFAFA]'
+                  : 'text-[#A1A1AA] hover:bg-[#101015] hover:text-[#FAFAFA]'
               )}
             >
               {link.label}

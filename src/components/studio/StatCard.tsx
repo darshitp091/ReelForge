@@ -9,14 +9,14 @@ interface StatCardProps {
 
 export function StatCard({ label, value, delta, deltaTone = 'neutral' }: StatCardProps) {
   return (
-    <div className="rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-5 space-y-2">
+    <div className="rounded-xl border border-white/[0.08] bg-[#101015] p-5 space-y-2">
       <p className="text-xs font-medium text-[#A1A1AA]">{label}</p>
       <p className="font-display text-3xl font-extrabold tabular-nums text-[#FAFAFA]">{value}</p>
       <p
         className={cn(
           'font-mono text-xs tabular-nums',
           deltaTone === 'positive'
-            ? 'text-[#22C55E]'
+            ? 'text-[#10B981]'
             : deltaTone === 'warning'
               ? 'text-[#F59E0B]'
               : 'text-[#A1A1AA]'

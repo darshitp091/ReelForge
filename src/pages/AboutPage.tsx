@@ -3,10 +3,10 @@ import { MagneticButton } from '../components/MagneticButton';
 
 export function AboutPage() {
   return (
-    <div className="bg-[#050505] pb-24">
+    <div className="bg-[#09090B] pb-24">
       <section className="border-b border-white/[0.08] py-20 lg:py-28">
         <div className="mx-auto max-w-[960px] px-5 sm:px-8 space-y-6">
-          <p className="font-mono text-xs text-[#D4FF38]">About ReelForge</p>
+          <p className="font-mono text-xs text-[#818CF8]">About ReelForge</p>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl [text-wrap:balance]">
             Software-grade determinism for short-form video.
           </h1>
@@ -47,7 +47,7 @@ export function AboutPage() {
           </MagneticButton>
           <Link
             to="/how-it-works"
-            className="rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-5 py-3 text-sm font-semibold text-[#FAFAFA] hover:bg-[#121216] transition-colors"
+            className="rounded-lg border border-white/[0.12] bg-[#101015] px-5 py-3 text-sm font-semibold text-[#FAFAFA] hover:bg-[#17171E] transition-colors"
           >
             Read the Architecture
           </Link>

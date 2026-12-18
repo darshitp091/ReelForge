@@ -3,8 +3,8 @@ import { MagneticButton } from '../components/MagneticButton';
 
 export function NotFoundPage() {
   return (
-    <div className="min-h-[75vh] flex flex-col items-center justify-center bg-[#050505] px-6 py-24 text-center space-y-6">
-      <p className="font-mono text-sm text-[#D4FF38]">404 · Route Not Found</p>
+    <div className="min-h-[75vh] flex flex-col items-center justify-center bg-[#09090B] px-6 py-24 text-center space-y-6">
+      <p className="font-mono text-sm text-[#818CF8]">404 · Route Not Found</p>
       <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl">
         Missing frame in the timeline.
       </h1>
@@ -15,7 +15,7 @@ export function NotFoundPage() {
         <MagneticButton to="/">Return Home</MagneticButton>
         <Link
           to="/studio"
-          className="rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-[#121216] transition-colors"
+          className="rounded-lg border border-white/[0.12] bg-[#101015] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-[#17171E] transition-colors"
         >
           Open Studio
         </Link>
@@ -26,7 +26,7 @@ export function NotFoundPage() {
 
 export function ErrorFallbackPage({ onReset }: { onReset?: () => void }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#050505] px-6 py-24 text-center space-y-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090B] px-6 py-24 text-center space-y-6">
       <p className="font-mono text-sm text-[#EF4444]">Pipeline Runtime Exception</p>
       <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-5xl">
         Something interrupted this view.
@@ -40,7 +40,7 @@ export function ErrorFallbackPage({ onReset }: { onReset?: () => void }) {
         )}
         <Link
           to="/"
-          className="rounded-lg border border-white/[0.12] bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-[#121216] transition-colors"
+          className="rounded-lg border border-white/[0.12] bg-[#101015] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-[#17171E] transition-colors"
         >
           Back to Home
         </Link>

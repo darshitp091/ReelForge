@@ -40,14 +40,14 @@ export function Sidebar({
   const pct = Math.min(100, Math.round((creditsRemaining / Math.max(1, monthlyAllowance)) * 100));
 
   const content = (
-    <div className="flex h-full flex-col justify-between bg-[#0B0B0D] border-r border-white/[0.08] p-4">
+    <div className="flex h-full flex-col justify-between bg-[#101015] border-r border-white/[0.08] p-4">
       <div className="space-y-6">
         <div className="flex items-center justify-between px-2 pt-1">
           <Link
             to="/"
             className="font-display text-xl font-extrabold tracking-tight text-[#FAFAFA] flex items-center gap-2"
           >
-            <span className="h-2 w-2 rounded-full bg-[#D4FF38]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#6366F1]" aria-hidden="true" />
             <span>ReelForge</span>
           </Link>
           <button
@@ -74,11 +74,11 @@ export function Sidebar({
                 className={cn(
                   'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap',
                   active
-                    ? 'bg-[#121216] text-[#FAFAFA] border border-white/[0.12]'
+                    ? 'bg-[#17171E] text-[#FAFAFA] border border-[#6366F1]/40'
                     : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#FAFAFA] border border-transparent'
                 )}
               >
-                <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-[#D4FF38]' : 'text-[#71717A]')} />
+                <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-[#818CF8]' : 'text-[#71717A]')} />
                 <span className="truncate">{item.label}</span>
               </Link>
             );
@@ -91,7 +91,7 @@ export function Sidebar({
         <Link
           to="/studio/billing"
           onClick={onCloseMobile}
-          className="block rounded-lg border border-white/[0.09] bg-[#050505] p-3.5 space-y-2 hover:border-white/25 transition-colors"
+          className="block rounded-lg border border-white/[0.09] bg-[#09090B] p-3.5 space-y-2 hover:border-[#6366F1]/40 transition-colors"
         >
           <div className="flex items-center justify-between text-xs">
             <span className="text-[#A1A1AA]">Render credits</span>
@@ -101,7 +101,7 @@ export function Sidebar({
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
             <div
-              className="h-full rounded-full bg-[#D4FF38] transition-all duration-300"
+              className="h-full rounded-full bg-[#6366F1] transition-all duration-300"
               style={{ width: `${pct}%` }}
             />
           </div>

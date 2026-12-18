@@ -54,7 +54,7 @@ export function StudioTemplatesPage() {
       tone,
       preset_prompt: presetPrompt.trim() || description.trim(),
       scene_count: 3,
-      default_palette: ['#050505', '#D4FF38', '#FAFAFA'],
+      default_palette: ['#09090B', '#6366F1', '#FAFAFA'],
       usage_count: 1,
     });
     setTemplates(updated);
@@ -88,7 +88,7 @@ export function StudioTemplatesPage() {
       <Dialog.Root open={modalOpen} onOpenChange={setModalOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-white/[0.12] bg-[#0B0B0D] p-6 shadow-2xl space-y-5">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-white/[0.12] bg-[#101015] p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between">
               <Dialog.Title className="font-display text-xl font-bold text-[#FAFAFA]">
                 {editingId ? 'Edit Template' : 'Create Template'}
@@ -109,7 +109,7 @@ export function StudioTemplatesPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 text-sm text-[#FAFAFA]"
+                  className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 text-sm text-[#FAFAFA]"
                 />
               </div>
 
@@ -122,7 +122,7 @@ export function StudioTemplatesPage() {
                     id="tpl-type"
                     value={inputType}
                     onChange={(e) => setInputType(e.target.value as InputType)}
-                    className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 text-xs text-[#FAFAFA]"
+                    className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 text-xs text-[#FAFAFA]"
                   >
                     <option value="text">Text</option>
                     <option value="image">Image</option>
@@ -141,7 +141,7 @@ export function StudioTemplatesPage() {
                     max={120}
                     value={durationSec}
                     onChange={(e) => setDurationSec(Number(e.target.value))}
-                    className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 font-mono text-xs text-[#FAFAFA]"
+                    className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 font-mono text-xs text-[#FAFAFA]"
                   />
                 </div>
 
@@ -154,7 +154,7 @@ export function StudioTemplatesPage() {
                     type="text"
                     value={tone}
                     onChange={(e) => setTone(e.target.value)}
-                    className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 text-xs text-[#FAFAFA]"
+                    className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 text-xs text-[#FAFAFA]"
                   />
                 </div>
               </div>
@@ -168,7 +168,7 @@ export function StudioTemplatesPage() {
                   type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 text-sm text-[#FAFAFA]"
+                  className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 text-sm text-[#FAFAFA]"
                 />
               </div>
 
@@ -181,12 +181,12 @@ export function StudioTemplatesPage() {
                   rows={3}
                   value={presetPrompt}
                   onChange={(e) => setPresetPrompt(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.11] bg-[#050505] px-3 py-2 text-sm text-[#FAFAFA]"
+                  className="w-full rounded-lg border border-white/[0.11] bg-[#09090B] px-3 py-2 text-sm text-[#FAFAFA]"
                 />
               </div>
 
               <div className="flex justify-end gap-3 pt-2">
-                <Dialog.Close className="rounded-lg border border-white/[0.11] bg-[#121216] px-4 py-2 text-xs font-semibold text-[#A1A1AA] cursor-pointer">
+                <Dialog.Close className="rounded-lg border border-white/[0.11] bg-[#17171E] px-4 py-2 text-xs font-semibold text-[#A1A1AA] cursor-pointer">
                   Cancel
                 </Dialog.Close>
                 <MagneticButton type="submit" className="px-5 py-2 text-xs">

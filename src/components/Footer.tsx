@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.09] bg-[#050505] py-16">
+    <footer className="border-t border-white/[0.08] bg-[#09090B] py-16">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
@@ -96,7 +96,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.09] pt-8 text-xs text-[#52525B] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} ReelForge Inc. All rights reserved.</p>
-          <p className="font-mono tabular-nums">1080×1920 · 60 fps</p>
+          <p className="font-mono tabular-nums">9:16 · 16:9 · 1:1 · Custom W×H · 60 fps</p>
         </div>
       </div>
     </footer>

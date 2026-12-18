@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Film, Image as ImageIcon, Type, ArrowRight, Play, Sparkles } from 'lucide-react';
 import {
@@ -16,6 +16,13 @@ const INPUT_TABS: Array<{ id: InputType; label: string; icon: typeof Type }> = [
   { id: 'text', label: 'Text', icon: Type },
   { id: 'image', label: 'Image', icon: ImageIcon },
   { id: 'video', label: 'Video', icon: Film },
+];
+
+const TRIAL_RATIOS = [
+  { id: '9:16', label: '9:16', width: 1080, height: 1920 },
+  { id: '16:9', label: '16:9', width: 1920, height: 1080 },
+  { id: '1:1', label: '1:1', width: 1080, height: 1080 },
+  { id: '4:5', label: '4:5', width: 1080, height: 1350 },
 ];
 
 const QUICK_PRESETS: Array<{ label: string; inputType: InputType; prompt: string; duration: number }> = [
@@ -49,11 +56,13 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
     'Minimalist matte black headphones rotating under studio rim light with 3 crisp spec callouts.'
   );
   const [duration, setDuration] = useState<number>(15);
+  const [selectedRatio, setSelectedRatio] = useState(TRIAL_RATIOS[0]);
   const [generating, setGenerating] = useState(false);
   const [streamProgress, setStreamProgress] = useState(100);
   const [trialUsed, setTrialUsed] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [generatedMovie, setGeneratedMovie] = useState<MovieDefinition | null>(null);
+  const [renderUrl, setRenderUrl] = useState<string | null>(null);
   const unsubRef = useRef<(() => void) | null>(null);
 
   const handleGenerate = async (e: React.FormEvent) => {
@@ -63,6 +72,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
     setErrorMsg('');
     setGenerating(true);
     setStreamProgress(10);
+    setRenderUrl(null);
 
     try {
       const clamped = Math.min(15, Math.max(6, duration));
@@ -72,13 +82,21 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
         input_type: inputType,
         duration_sec: clamped,
         tone: 'Editorial Precision',
+        width: selectedRatio.width,
+        height: selectedRatio.height,
+        aspect_ratio: selectedRatio.id,
         anonymousTrial: true,
       });
 
       setGeneratedMovie(created.movie_definition);
+      if (created.render_url) setRenderUrl(created.render_url);
+
       unsubRef.current?.();
       unsubRef.current = subscribeToReelPipeline(created.id, null, (evt) => {
         setStreamProgress(evt.pct);
+        if (evt.render_url) {
+          setRenderUrl(evt.render_url);
+        }
         if (evt.movie_definition) {
           setGeneratedMovie(evt.movie_definition);
         }
@@ -97,22 +115,50 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
     }
   };
 
-  const activeMovie = generatedMovie ?? HERO_MOVIE_DEFINITION;
+  const activeMovie = useMemo<MovieDefinition>(() => {
+    const base = generatedMovie ?? HERO_MOVIE_DEFINITION;
+    if (generatedMovie) return base;
+    return {
+      ...base,
+      width: selectedRatio.width,
+      height: selectedRatio.height,
+      aspect_ratio: selectedRatio.id,
+      resolution: selectedRatio.id === '9:16' ? '1080p' : 'custom',
+      scenes: base.scenes.map((sc) => ({
+        ...sc,
+        elements: sc.elements.map((el) =>
+          el.type === 'text'
+            ? {
+                ...el,
+                position: {
+                  x: Math.round(selectedRatio.width / 2),
+                  y: Math.round(selectedRatio.height * 0.48),
+                },
+                fontSize: Math.max(
+                  36,
+                  Math.round(Math.min(selectedRatio.width, selectedRatio.height) * 0.064)
+                ),
+              }
+            : el
+        ),
+      })),
+    };
+  }, [generatedMovie, selectedRatio]);
+
   const activeMode = generatedMovie ? 'live-stream' : 'hero-autotype';
 
   const workbench = (
     <div className="space-y-6">
-      {/* Flow / Runway style docked director console */}
       <form
         onSubmit={handleGenerate}
-        className="rounded-2xl border border-white/[0.11] bg-[#0B0B0D]/95 p-4 sm:p-5 shadow-2xl space-y-4"
+        className="rounded-2xl border border-white/[0.09] bg-[#101015]/95 p-4 sm:p-5 shadow-2xl space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <div
               role="tablist"
               aria-label="Input source type"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#050505] p-1"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1"
             >
               {INPUT_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -127,7 +173,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
                     className={cn(
                       'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer',
                       active
-                        ? 'bg-[#FAFAFA] text-[#050505]'
+                        ? 'bg-[#6366F1] text-[#FAFAFA]'
                         : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                     )}
                   >
@@ -138,7 +184,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
               })}
             </div>
 
-            <div className="hidden md:flex items-center gap-1.5 pl-2">
+            <div className="hidden lg:flex items-center gap-1.5 pl-1">
               {QUICK_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
@@ -148,7 +194,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
                     setPrompt(preset.prompt);
                     setDuration(preset.duration);
                   }}
-                  className="rounded-md border border-white/[0.08] bg-[#121216] px-2.5 py-1.5 text-[11px] font-medium text-[#A1A1AA] hover:border-white/25 hover:text-[#FAFAFA] transition-colors cursor-pointer"
+                  className="rounded-md border border-white/[0.08] bg-[#17171E] px-2.5 py-1.5 text-[11px] font-medium text-[#A1A1AA] hover:border-[#6366F1]/50 hover:text-[#FAFAFA] transition-colors cursor-pointer"
                 >
                   {preset.label}
                 </button>
@@ -156,15 +202,34 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <label htmlFor="trial-duration" className="text-xs text-[#71717A] whitespace-nowrap">
-              Duration
-            </label>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div
+              role="group"
+              aria-label="Video aspect ratio"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1"
+            >
+              {TRIAL_RATIOS.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => setSelectedRatio(r)}
+                  className={cn(
+                    'rounded px-2 py-1 font-mono text-[11px] tabular-nums transition-colors cursor-pointer whitespace-nowrap',
+                    selectedRatio.id === r.id
+                      ? 'bg-[#6366F1]/25 text-[#818CF8]'
+                      : 'text-[#71717A] hover:text-[#FAFAFA]'
+                  )}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+
             <select
-              id="trial-duration"
+              aria-label="Trial duration"
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="rounded-lg border border-white/[0.09] bg-[#050505] px-2.5 py-1.5 font-mono text-xs text-[#FAFAFA] tabular-nums"
+              className="rounded-lg border border-white/[0.09] bg-[#09090B] px-2.5 py-1.5 font-mono text-xs text-[#FAFAFA] tabular-nums focus:border-[#6366F1] focus:outline-none"
             >
               <option value={8}>8s Cut</option>
               <option value={12}>12s Teaser</option>
@@ -176,22 +241,22 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <input
-            type="text"
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <textarea
+            rows={2}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={
               inputType === 'text'
-                ? 'Direct your reel scene by scene — pacing, lighting, typography callouts...'
+                ? 'Direct your video scene by scene — pacing, lighting, camera motion, typography callouts...'
                 : inputType === 'image'
                   ? 'Describe camera motion and captions for your product stills...'
                   : 'Describe how to trim, beat-sync, and title your uploaded clip...'
             }
-            aria-label="Reel concept prompt"
-            className="flex-1 rounded-xl border border-white/[0.09] bg-[#050505] px-4 py-3 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#D4FF38]/60 focus:outline-none"
+            aria-label="Video concept prompt"
+            className="flex-1 resize-none rounded-xl border border-white/[0.09] bg-[#09090B] px-4 py-3 text-sm leading-relaxed text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#6366F1] focus:outline-none"
           />
-          <MagneticButton type="submit" disabled={generating} className="px-6 py-3 shrink-0">
+          <MagneticButton type="submit" disabled={generating} className="px-6 py-3.5 shrink-0">
             {generating ? (
               <>
                 <Sparkles className="h-4 w-4 animate-pulse" />
@@ -200,7 +265,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
             ) : (
               <>
                 <Play className="h-3.5 w-3.5 fill-current" />
-                <span>Compile 15s Cut</span>
+                <span>Generate {selectedRatio.label}</span>
               </>
             )}
           </MagneticButton>
@@ -215,11 +280,11 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
         {trialUsed && !generating && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3 text-xs text-[#A1A1AA]">
             <span>
-              Guest cut compiled via live JSON2Video compiler. Unlock 60s exports in Studio.
+              Guest cut compiled in {selectedRatio.width}×{selectedRatio.height}. Unlock full custom dimensions & 60s exports in Studio.
             </span>
             <Link
               to="/studio/create"
-              className="inline-flex items-center gap-1 font-semibold text-[#D4FF38] hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-[#818CF8] hover:underline"
             >
               <span>Open Studio Generator</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -239,6 +304,8 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
                 : GENERATED_IMAGES.stage
             : GENERATED_IMAGES.architecture
         }
+        renderUrl={renderUrl}
+        promptPreview={prompt}
         mode={activeMode}
         streamProgress={streamProgress}
       />
@@ -252,7 +319,7 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
   return (
     <section
       aria-labelledby="try-it-heading"
-      className="bg-[#050505] py-20 lg:py-28 border-b border-white/[0.08]"
+      className="bg-[#09090B] py-20 lg:py-28 border-b border-white/[0.08]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -261,10 +328,10 @@ export function TryItBar({ embedded = false }: TryItBarProps) {
               id="try-it-heading"
               className="font-display text-3xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-5xl [text-wrap:balance]"
             >
-              Test the JSON compiler right now.
+              Test the AI video playground right now.
             </h2>
             <p className="text-sm text-[#A1A1AA]">
-              Compile a 15-second vertical cut directly in the browser via our live pipeline.
+              Choose 9:16, 16:9, 1:1, or 4:5, write your prompt, and inspect the live deAPI & JSON render pipeline.
             </p>
           </div>
         </div>

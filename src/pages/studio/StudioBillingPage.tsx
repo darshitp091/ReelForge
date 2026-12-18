@@ -44,7 +44,7 @@ export function StudioBillingPage() {
       </div>
 
       {planNotice && (
-        <div className="rounded-lg border border-[#22C55E]/40 bg-[#22C55E]/10 px-4 py-2.5 text-xs text-[#22C55E]">
+        <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-2.5 text-xs text-[#10B981]">
           {planNotice}
         </div>
       )}
@@ -54,29 +54,29 @@ export function StudioBillingPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
         {/* Plan Card */}
-        <div className="lg:col-span-5 rounded-xl border border-white/[0.09] bg-[#0B0B0D] p-6 space-y-4">
+        <div className="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#101015] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-xl font-bold text-[#FAFAFA]">
               {credits.plan_name} Plan
             </h2>
-            <span className="font-mono text-xs text-[#22C55E]">Active</span>
+            <span className="font-mono text-xs text-[#10B981]">Active</span>
           </div>
           <p className="text-sm text-[#A1A1AA]">
-            $29 / month · {credits.monthly_allowance}-credit JSON2Video pool · 60 fps 1080×1920
+            $29 / month · {credits.monthly_allowance}-credit compute pool · 60 fps adaptive
             exports up to 60 seconds.
           </p>
           <button
             type="button"
             onClick={() => setUpgradeOpen(true)}
-            className="rounded-lg border border-white/[0.12] bg-[#121216] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:border-white/25 transition-colors cursor-pointer"
+            className="rounded-lg border border-white/[0.12] bg-[#17171E] px-4 py-2 text-xs font-semibold text-[#FAFAFA] hover:border-[#6366F1]/50 transition-colors cursor-pointer"
           >
             Compare Upgrade Tiers
           </button>
         </div>
 
         {/* Invoice List */}
-        <div className="lg:col-span-7 rounded-xl border border-white/[0.09] bg-[#0B0B0D] overflow-hidden">
-          <div className="border-b border-white/[0.08] bg-[#121216] px-5 py-3.5">
+        <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#101015] overflow-hidden">
+          <div className="border-b border-white/[0.08] bg-[#17171E] px-5 py-3.5">
             <h2 className="font-display text-base font-bold text-[#FAFAFA]">Invoices</h2>
           </div>
           <div className="overflow-x-auto">
@@ -99,7 +99,7 @@ export function StudioBillingPage() {
                     <td className="px-5 py-3.5 text-right font-mono tabular-nums text-[#FAFAFA]">
                       ${inv.amount_usd}.00
                     </td>
-                    <td className="px-5 py-3.5 text-right font-mono text-xs capitalize text-[#22C55E]">
+                    <td className="px-5 py-3.5 text-right font-mono text-xs capitalize text-[#10B981]">
                       {inv.status}
                     </td>
                   </tr>
@@ -114,7 +114,7 @@ export function StudioBillingPage() {
       <Dialog.Root open={upgradeOpen} onOpenChange={setUpgradeOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[94vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#050505] p-6 sm:p-8 shadow-2xl space-y-6">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[94vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#09090B] p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="flex items-center justify-between">
               <Dialog.Title className="font-display text-2xl font-bold text-[#FAFAFA]">
                 Choose a Plan

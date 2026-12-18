@@ -22,10 +22,10 @@ export function GalleryPage() {
   }, [category]);
 
   return (
-    <div className="bg-[#050505] pb-24">
+    <div className="bg-[#09090B] pb-24">
       <section className="border-b border-white/[0.08] py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-4">
-          <p className="font-mono text-xs text-[#D4FF38]">Public Gallery</p>
+          <p className="font-mono text-xs text-[#818CF8]">Public Gallery</p>
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#FAFAFA] sm:text-6xl [text-wrap:balance]">
             Hover to preview. Open to inspect the JSON.
           </h1>

@@ -20,7 +20,7 @@ export function StudioLayout() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#050505] text-[#FAFAFA]">
+    <div className="min-h-screen flex bg-[#09090B] text-[#FAFAFA]">
       <Sidebar
         creditsRemaining={credits.credits_remaining}
         monthlyAllowance={credits.monthly_allowance}
